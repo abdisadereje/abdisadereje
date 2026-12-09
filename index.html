@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" dir="ltr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,14 +8,15 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
-            serif: ['Playfair Display', 'Georgia', 'Cambria', 'serif']
+            sans: ['Inter', 'Noto Sans Ethiopic', 'Noto Sans Arabic', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Noto Sans Ethiopic', 'Noto Sans Arabic', 'Georgia', 'Cambria', 'serif']
           },
           colors: {
             navy: {
@@ -37,21 +38,31 @@
   </script>
   <style>
     body {
-      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
-      background-color: #F8F9FB;
-      color: #0F172A;
+      font-family: 'Inter', 'Noto Sans Ethiopic', 'Noto Sans Arabic', ui-sans-serif, system-ui, -apple-system, sans-serif;
     }
     .font-editorial {
-      font-family: 'Playfair Display', Georgia, Cambria, serif;
+      font-family: 'Playfair Display', 'Noto Sans Ethiopic', 'Noto Sans Arabic', Georgia, Cambria, serif;
+    }
+    html[lang="ar"] .font-editorial,
+    html[lang="am"] .font-editorial {
+      font-family: 'Noto Sans Arabic', 'Noto Sans Ethiopic', 'Inter', sans-serif;
     }
     .nav-link-active {
       color: #1E4ED8 !important;
       font-weight: 600;
     }
+    .dark .nav-link-active {
+      color: #60A5FA !important;
+    }
     .tab-btn-active {
       background-color: #0B162C;
       color: #FFFFFF;
       border-color: #0B162C;
+    }
+    .dark .tab-btn-active {
+      background-color: #1E4ED8;
+      color: #FFFFFF;
+      border-color: #1E4ED8;
     }
     .toast-enter {
       transform: translateY(0);
@@ -64,57 +75,95 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-navy-900">
+<body class="antialiased bg-[#F8F9FB] text-slate-900 dark:bg-navy-950 dark:text-slate-100 selection:bg-blue-100 selection:text-navy-900 dark:selection:bg-blue-900 dark:selection:text-white transition-colors duration-200">
 
   <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-navy-950/95 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 transition-colors">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
-        <a href="#home" class="flex items-center gap-3 group shrink-0">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+        <a href="#home" class="flex items-center gap-2.5 group shrink-0">
           <img
             src="assets/profile.jpg"
             alt="Abdisa Dereje"
-            class="w-9 h-9 rounded-full object-cover object-top ring-2 ring-slate-200 group-hover:ring-accent-blue transition"
+            class="w-9 h-9 rounded-full object-cover object-top ring-2 ring-slate-200 dark:ring-white/20 group-hover:ring-accent-blue transition"
           />
           <div class="leading-tight">
-            <span class="block text-base sm:text-lg font-bold tracking-tight text-navy-900">Abdisa Dereje</span>
-            <span class="hidden sm:block text-[11px] font-medium uppercase tracking-widest text-slate-500">Communication &amp; PR</span>
+            <span class="block text-base sm:text-lg font-bold tracking-tight text-navy-900 dark:text-white" data-i18n="brandName">Abdisa Dereje</span>
+            <span class="hidden lg:block text-[11px] font-medium uppercase tracking-widest text-slate-500 dark:text-slate-400" data-i18n="brandTag">Communication &amp; PR</span>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden md:flex items-center gap-6 lg:gap-7" aria-label="Primary navigation">
-          <a href="#about" class="nav-link text-sm font-medium text-slate-600 hover:text-accent-blue transition">About Me</a>
-          <a href="#education" class="nav-link text-sm font-medium text-slate-600 hover:text-accent-blue transition">Education</a>
-          <a href="#experience" class="nav-link text-sm font-medium text-slate-600 hover:text-accent-blue transition">Experience</a>
-          <a href="#community" class="nav-link text-sm font-medium text-slate-600 hover:text-accent-blue transition">Community</a>
-          <a href="#skills" class="nav-link text-sm font-medium text-slate-600 hover:text-accent-blue transition">Skills</a>
-          <a href="#contact" class="nav-link text-sm font-medium text-slate-600 hover:text-accent-blue transition">Contact</a>
+        <nav class="hidden lg:flex items-center gap-5" aria-label="Primary navigation">
+          <a href="#about" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent-blue dark:hover:text-blue-400 transition" data-i18n="navAbout">About Me</a>
+          <a href="#education" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent-blue dark:hover:text-blue-400 transition" data-i18n="navEducation">Education</a>
+          <a href="#experience" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent-blue dark:hover:text-blue-400 transition" data-i18n="navExperience">Experience</a>
+          <a href="#community" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent-blue dark:hover:text-blue-400 transition" data-i18n="navCommunity">Community</a>
+          <a href="#skills" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent-blue dark:hover:text-blue-400 transition" data-i18n="navSkills">Skills</a>
+          <a href="#contact" class="nav-link text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent-blue dark:hover:text-blue-400 transition" data-i18n="navContact">Contact</a>
         </nav>
 
-        <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Controls: Language, Theme, Download CV, Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <!-- Language Selector -->
+          <div class="relative">
+            <label for="langSelect" class="sr-only">Language</label>
+            <select
+              id="langSelect"
+              aria-label="Select language"
+              class="appearance-none h-9 ps-3 pe-7 rounded-full border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-navy-900 text-xs font-semibold text-navy-900 dark:text-slate-100 hover:border-accent-blue focus:outline-none focus:ring-2 focus:ring-blue-500/30 cursor-pointer transition"
+            >
+              <option value="en">EN · English</option>
+              <option value="om">OM · Afaan Oromoo</option>
+              <option value="am">AM · አማርኛ</option>
+              <option value="ar">AR · العربية</option>
+            </select>
+            <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <!-- Theme Selector (Light / Dark / System) -->
+          <div class="relative">
+            <label for="themeSelect" class="sr-only">Theme</label>
+            <select
+              id="themeSelect"
+              aria-label="Select theme"
+              class="appearance-none h-9 ps-3 pe-7 rounded-full border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-navy-900 text-xs font-semibold text-navy-900 dark:text-slate-100 hover:border-accent-blue focus:outline-none focus:ring-2 focus:ring-blue-500/30 cursor-pointer transition"
+            >
+              <option value="system" data-i18n="themeSystem">System</option>
+              <option value="light" data-i18n="themeLight">Light</option>
+              <option value="dark" data-i18n="themeDark">Dark</option>
+            </select>
+            <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 pointer-events-none absolute end-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+
+          <!-- Download CV CTA -->
           <button
             type="button"
             data-download-cv
-            class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-900 text-white text-sm font-semibold hover:bg-accent-blue transition shadow-sm"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full bg-navy-900 dark:bg-accent-blue text-white text-xs font-semibold hover:bg-accent-blue dark:hover:bg-accent-blueDark transition shadow-sm shrink-0"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
             </svg>
-            <span>Download CV</span>
+            <span data-i18n="navDownloadCv">Download CV</span>
           </button>
 
+          <!-- Mobile Hamburger -->
           <button
             id="mobileMenuBtn"
             type="button"
             aria-label="Toggle navigation menu"
             aria-expanded="false"
-            class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-navy-900 hover:bg-slate-100 transition"
+            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg text-navy-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition"
           >
-            <svg id="menuIconOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
-            <svg id="menuIconClose" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
@@ -123,24 +172,24 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-slate-200 px-4 py-4 shadow-lg">
+    <div id="mobileMenu" class="hidden lg:hidden bg-white dark:bg-navy-900 border-t border-slate-200 dark:border-white/10 px-4 py-4 shadow-lg">
       <div class="flex flex-col space-y-1">
-        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-accent-blue">About Me</a>
-        <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-accent-blue">Education</a>
-        <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-accent-blue">Experience</a>
-        <a href="#community" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-accent-blue">Community</a>
-        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-accent-blue">Skills</a>
-        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-accent-blue">Contact</a>
-        <div class="pt-3 mt-2 border-t border-slate-100">
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-accent-blue" data-i18n="navAbout">About Me</a>
+        <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-accent-blue" data-i18n="navEducation">Education</a>
+        <a href="#experience" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-accent-blue" data-i18n="navExperience">Experience</a>
+        <a href="#community" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-accent-blue" data-i18n="navCommunity">Community</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-accent-blue" data-i18n="navSkills">Skills</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-white/5 hover:text-accent-blue" data-i18n="navContact">Contact</a>
+        <div class="pt-3 mt-2 border-t border-slate-100 dark:border-white/10">
           <button
             type="button"
             data-download-cv
-            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-navy-900 text-white text-sm font-semibold hover:bg-accent-blue transition"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-navy-900 dark:bg-accent-blue text-white text-sm font-semibold hover:bg-accent-blue transition"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
             </svg>
-            <span>Download CV (PDF)</span>
+            <span data-i18n="btnDownloadCvPdf">Download CV (PDF)</span>
           </button>
         </div>
       </div>
@@ -150,29 +199,28 @@
   <main>
     <!-- Editorial Tabloid Hero Banner -->
     <section id="home" class="relative bg-navy-950 text-white overflow-hidden">
-      <!-- Subtle Editorial Grid Background -->
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(30,78,216,0.28),transparent_42%),radial-gradient(circle_at_85%_80%,rgba(200,146,42,0.16),transparent_40%)] pointer-events-none"></div>
 
       <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
         <!-- Editorial Masthead Strip -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-white/15 text-xs uppercase tracking-[0.2em] text-slate-300">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-white/15 text-xs uppercase tracking-[0.16em] text-slate-300">
           <span class="inline-flex items-center gap-2 font-semibold text-accent-goldSoft">
             <span class="w-2 h-2 rounded-full bg-accent-gold"></span>
-            Addis Ababa, Ethiopia
+            <span data-i18n="locationLabel">Addis Ababa, Ethiopia</span>
           </span>
-          <span class="font-medium text-slate-300">Journalism · Public Relations · Strategic Communication</span>
+          <span class="font-medium text-slate-300" data-i18n="mastheadFields">Journalism · Public Relations · Strategic Communication</span>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <!-- Left Editorial Column -->
           <div class="lg:col-span-7 space-y-6">
-            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white" data-i18n="heroName">
               Abdisa Dereje
             </h1>
-            <p class="text-base sm:text-lg font-medium text-blue-200 leading-relaxed">
+            <p class="text-base sm:text-lg font-medium text-blue-200 leading-relaxed" data-i18n="heroSubtitle">
               Journalism &amp; Communication Professional · University Lecturer · MA Candidate in Public Relations and Strategic Communication
             </p>
-            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl" data-i18n="heroIntro">
               Multilingual communication specialist combining university-level instruction, broadcast newsroom experience, media production, and strategic public relations research to help institutions communicate with clarity, integrity, and public trust.
             </p>
 
@@ -186,36 +234,37 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
                 </svg>
-                <span>Download CV (PDF)</span>
+                <span data-i18n="btnDownloadCvPdf">Download CV (PDF)</span>
               </button>
               <a
                 href="#contact"
                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 text-white border border-white/20 text-sm font-semibold hover:bg-white/20 transition"
               >
-                <span>Contact Me</span>
+                <span data-i18n="btnContactMe">Contact Me</span>
                 <span aria-hidden="true">→</span>
               </a>
               <a
                 href="#about"
                 class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-slate-200 hover:text-white text-sm font-medium transition"
+                data-i18n="navAbout"
               >
-                <span>About Me</span>
+                About Me
               </a>
             </div>
 
             <!-- Key Highlights Strip -->
             <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
               <div>
-                <div class="text-lg sm:text-xl font-bold text-white">3 Languages</div>
-                <div class="text-xs text-slate-400 mt-0.5">Afaan Oromo, Amharic, English</div>
+                <div class="text-lg sm:text-xl font-bold text-white" data-i18n="stat1Title">3 Languages</div>
+                <div class="text-xs text-slate-400 mt-0.5" data-i18n="stat1Sub">Afaan Oromo, Amharic, English</div>
               </div>
               <div>
-                <div class="text-lg sm:text-xl font-bold text-white">Academia &amp; Media</div>
-                <div class="text-xs text-slate-400 mt-0.5">Ethio telecom, Salale Univ. &amp; OBN</div>
+                <div class="text-lg sm:text-xl font-bold text-white" data-i18n="stat2Title">Academia &amp; Media</div>
+                <div class="text-xs text-slate-400 mt-0.5" data-i18n="stat2Sub">Ethio telecom, Salale Univ. &amp; OBN</div>
               </div>
               <div>
-                <div class="text-lg sm:text-xl font-bold text-white">MA Candidate</div>
-                <div class="text-xs text-slate-400 mt-0.5">Addis Ababa University</div>
+                <div class="text-lg sm:text-xl font-bold text-white" data-i18n="stat3Title">MA Candidate</div>
+                <div class="text-xs text-slate-400 mt-0.5" data-i18n="stat3Sub">Addis Ababa University</div>
               </div>
             </div>
           </div>
@@ -233,10 +282,10 @@
               <figcaption class="bg-gradient-to-t from-navy-950 via-navy-950/90 to-transparent absolute inset-x-0 bottom-0 p-5 pt-14">
                 <div class="flex items-center justify-between gap-3">
                   <div>
-                    <p class="text-xs uppercase tracking-[0.16em] text-accent-gold font-semibold">Broadcast &amp; Media Studio</p>
-                    <p class="text-sm font-semibold text-white mt-0.5">Abdisa Dereje Gedefa</p>
+                    <p class="text-xs uppercase tracking-[0.16em] text-accent-gold font-semibold" data-i18n="studioBadge">Broadcast &amp; Media Studio</p>
+                    <p class="text-sm font-semibold text-white mt-0.5" data-i18n="fullName">Abdisa Dereje Gedefa</p>
                   </div>
-                  <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-slate-200">PR &amp; Journalism</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-slate-200" data-i18n="studioTag">PR &amp; Journalism</span>
                 </div>
               </figcaption>
             </figure>
@@ -246,18 +295,18 @@
     </section>
 
     <!-- About Me Section -->
-    <section id="about" class="py-16 sm:py-24 bg-white">
+    <section id="about" class="py-16 sm:py-24 bg-white dark:bg-navy-950 transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 sm:mb-12">
           <div class="w-12 h-1 bg-accent-gold rounded-full mb-4"></div>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">About Me</h2>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight" data-i18n="aboutHeading">About Me</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <!-- Profile Card & CV Download Box -->
           <div class="lg:col-span-4 space-y-6">
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 shadow-sm">
-              <div class="aspect-square w-full max-w-[260px] mx-auto rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white mb-5">
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6 shadow-sm">
+              <div class="aspect-square w-full max-w-[260px] mx-auto rounded-2xl overflow-hidden border-4 border-white dark:border-navy-800 shadow-md bg-white mb-5">
                 <img
                   src="assets/profile.jpg"
                   alt="Formal profile portrait of Abdisa Dereje Gedefa"
@@ -265,33 +314,33 @@
                 />
               </div>
               <div class="text-center">
-                <h3 class="text-lg font-bold text-navy-900">Abdisa Dereje Gedefa</h3>
-                <p class="text-sm text-accent-blue font-medium mt-0.5">Public Relations &amp; Strategic Communication</p>
-                <p class="text-xs text-slate-500 mt-1">Addis Ababa, Ethiopia</p>
+                <h3 class="text-lg font-bold text-navy-900 dark:text-white" data-i18n="fullName">Abdisa Dereje Gedefa</h3>
+                <p class="text-sm text-accent-blue dark:text-blue-400 font-medium mt-0.5" data-i18n="profileRole">Public Relations &amp; Strategic Communication</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="locationLabel">Addis Ababa, Ethiopia</p>
               </div>
 
-              <div class="mt-5 pt-5 border-t border-slate-200 space-y-2.5 text-sm">
+              <div class="mt-5 pt-5 border-t border-slate-200 dark:border-white/10 space-y-2.5 text-sm">
                 <div class="flex items-center justify-between">
-                  <span class="text-slate-500">Afaan Oromo</span>
-                  <span class="font-semibold text-navy-900">Native</span>
+                  <span class="text-slate-500 dark:text-slate-400" data-i18n="langOromo">Afaan Oromo</span>
+                  <span class="font-semibold text-navy-900 dark:text-slate-100" data-i18n="levelNative">Native</span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span class="text-slate-500">Amharic</span>
-                  <span class="font-semibold text-navy-900">Fluent</span>
+                  <span class="text-slate-500 dark:text-slate-400" data-i18n="langAmharic">Amharic</span>
+                  <span class="font-semibold text-navy-900 dark:text-slate-100" data-i18n="levelFluent">Fluent</span>
                 </div>
                 <div class="flex items-center justify-between">
-                  <span class="text-slate-500">English</span>
-                  <span class="font-semibold text-navy-900">Fluent</span>
+                  <span class="text-slate-500 dark:text-slate-400" data-i18n="langEnglish">English</span>
+                  <span class="font-semibold text-navy-900 dark:text-slate-100" data-i18n="levelFluent">Fluent</span>
                 </div>
               </div>
             </div>
 
             <!-- Dedicated CV Download Card -->
-            <div class="rounded-2xl bg-navy-900 text-white p-6 shadow-md">
+            <div class="rounded-2xl bg-navy-900 dark:bg-navy-800 text-white p-6 shadow-md border border-transparent dark:border-white/10">
               <div class="flex items-start justify-between gap-3 mb-3">
                 <div>
-                  <h3 class="text-base font-bold">Curriculum Vitae</h3>
-                  <p class="text-xs text-slate-300 mt-1">Full academic and professional resume in PDF format.</p>
+                  <h3 class="text-base font-bold" data-i18n="cvBoxTitle">Curriculum Vitae</h3>
+                  <p class="text-xs text-slate-300 mt-1" data-i18n="cvBoxDesc">Full academic and professional resume in PDF format.</p>
                 </div>
                 <span class="px-2.5 py-1 rounded-md bg-white/10 text-[11px] font-bold tracking-wider uppercase text-accent-goldSoft">PDF</span>
               </div>
@@ -303,61 +352,61 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
                 </svg>
-                <span>Download My CV (PDF)</span>
+                <span data-i18n="cvBoxBtn">Download My CV (PDF)</span>
               </button>
             </div>
           </div>
 
           <!-- Detailed Professional Bio + Research Interests -->
           <div class="lg:col-span-8 space-y-8">
-            <div class="space-y-4 text-slate-700 text-base leading-relaxed">
-              <p>
-                I am <strong class="text-navy-900 font-semibold">Abdisa Dereje Gedefa</strong>, a multilingual journalism and communication professional based in Addis Ababa, Ethiopia. I hold a Bachelor of Arts in Journalism and Communication from Salale University and am currently an MA Candidate in Public Relations and Strategic Communication at Addis Ababa University.
+            <div class="space-y-4 text-slate-700 dark:text-slate-300 text-base leading-relaxed">
+              <p data-i18n="bioP1">
+                I am Abdisa Dereje Gedefa, a multilingual journalism and communication professional based in Addis Ababa, Ethiopia. I hold a Bachelor of Arts in Journalism and Communication from Salale University and am currently an MA Candidate in Public Relations and Strategic Communication at Addis Ababa University.
               </p>
-              <p>
+              <p data-i18n="bioP2">
                 My career sits at the intersection of academic instruction, newsroom journalism, and strategic institutional communication. As an Assistant Lecturer at Salale University, I delivered undergraduate courses in Journalism and Communication that connected communication theory with practical media production. Beyond the classroom, I contributed to curriculum development, completed the Higher Diploma Program (HDP), supported departmental research and seminar organization, and created digital multimedia learning materials to strengthen student engagement.
               </p>
-              <p>
+              <p data-i18n="bioP3">
                 I also bring hands-on broadcast and print newsroom experience from my journalism internship at Oromia Broadcasting Network (OBN), where I conducted interviews, wrote and edited news stories, and produced multimedia content for online and print platforms under fast-paced editorial deadlines. Working fluently across Afaan Oromo, Amharic, and English allows me to craft accurate, culturally resonant messaging and concise written and oral briefs for diverse audiences.
               </p>
-              <p>
+              <p data-i18n="bioP4">
                 Across my teaching, media work, and graduate scholarship, I am dedicated to ethical journalism, effective public relations practice, digital literacy, and communication strategies that build durable trust between institutions and the communities they serve.
               </p>
             </div>
 
-            <!-- Future Research Interests Subsection (Integrated in About Me) -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 sm:p-7">
+            <!-- Future Research Interests Subsection -->
+            <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-navy-900 p-6 sm:p-7">
               <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <h3 class="font-editorial text-2xl font-bold text-navy-900">Future Research Interests</h3>
+                <h3 class="font-editorial text-2xl font-bold text-navy-900 dark:text-white" data-i18n="researchHeading">Future Research Interests</h3>
                 <a
                   href="https://www.researchgate.net/profile/Abdisa-Dereje-2"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-blue hover:underline"
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-blue dark:text-blue-400 hover:underline"
                 >
-                  <span>ResearchGate Profile</span>
+                  <span data-i18n="researchGateLink">ResearchGate Profile</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
-              <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+              <p class="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed mb-5" data-i18n="researchIntro">
                 My research interest focuses on how strategic public relations and digital communication strengthen institutional credibility, public participation, and community trust. I am particularly interested in applying both qualitative and quantitative communication research methodologies, including research design, interviewing, data collection and analysis, and academic writing, to examine modern communication challenges.
               </p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div class="rounded-xl bg-white border border-slate-200/90 p-4">
-                  <h4 class="text-sm font-bold text-navy-900">Strategic Public Relations &amp; Institutional Communication</h4>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Evaluating how public institutions plan, manage, and measure strategic communication and reputation.</p>
+                <div class="rounded-xl bg-white dark:bg-navy-800/80 border border-slate-200/90 dark:border-white/10 p-4">
+                  <h4 class="text-sm font-bold text-navy-900 dark:text-white" data-i18n="res1Title">Strategic Public Relations &amp; Institutional Communication</h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed" data-i18n="res1Desc">Evaluating how public institutions plan, manage, and measure strategic communication and reputation.</p>
                 </div>
-                <div class="rounded-xl bg-white border border-slate-200/90 p-4">
-                  <h4 class="text-sm font-bold text-navy-900">Digital &amp; Social Media Communication</h4>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Studying digital platforms, multimedia storytelling, and online public discourse.</p>
+                <div class="rounded-xl bg-white dark:bg-navy-800/80 border border-slate-200/90 dark:border-white/10 p-4">
+                  <h4 class="text-sm font-bold text-navy-900 dark:text-white" data-i18n="res2Title">Digital &amp; Social Media Communication</h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed" data-i18n="res2Desc">Studying digital platforms, multimedia storytelling, and online public discourse.</p>
                 </div>
-                <div class="rounded-xl bg-white border border-slate-200/90 p-4">
-                  <h4 class="text-sm font-bold text-navy-900">Audience &amp; Stakeholder Engagement</h4>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Investigating two-way dialogue and how communication builds trust between organizations and communities.</p>
+                <div class="rounded-xl bg-white dark:bg-navy-800/80 border border-slate-200/90 dark:border-white/10 p-4">
+                  <h4 class="text-sm font-bold text-navy-900 dark:text-white" data-i18n="res3Title">Audience &amp; Stakeholder Engagement</h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed" data-i18n="res3Desc">Investigating two-way dialogue and how communication builds trust between organizations and communities.</p>
                 </div>
-                <div class="rounded-xl bg-white border border-slate-200/90 p-4">
-                  <h4 class="text-sm font-bold text-navy-900">Communication Research Methodology</h4>
-                  <p class="text-xs text-slate-600 mt-1 leading-relaxed">Qualitative and quantitative research design, interviewing, data analysis, and scholarly publishing.</p>
+                <div class="rounded-xl bg-white dark:bg-navy-800/80 border border-slate-200/90 dark:border-white/10 p-4">
+                  <h4 class="text-sm font-bold text-navy-900 dark:text-white" data-i18n="res4Title">Communication Research Methodology</h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed" data-i18n="res4Desc">Qualitative and quantitative research design, interviewing, data analysis, and scholarly publishing.</p>
                 </div>
               </div>
             </div>
@@ -367,45 +416,45 @@
     </section>
 
     <!-- Education Section -->
-    <section id="education" class="py-16 sm:py-24 bg-[#F3F5F9] border-y border-slate-200/70">
+    <section id="education" class="py-16 sm:py-24 bg-[#F3F5F9] dark:bg-navy-900/60 border-y border-slate-200/70 dark:border-white/10 transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 sm:mb-12">
           <div class="w-12 h-1 bg-accent-gold rounded-full mb-4"></div>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">Education</h2>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight" data-i18n="eduHeading">Education</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="rounded-2xl bg-white border border-slate-200 p-7 shadow-sm hover:shadow-md transition">
+          <article class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 p-7 shadow-sm hover:shadow-md transition">
             <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-accent-blue flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-accent-blue dark:text-blue-400 flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21a12.083 12.083 0 01-6.16-10.422L12 14z" />
                 </svg>
               </div>
               <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-accent-blue text-xs font-semibold mb-2">Graduate Study</span>
-                <h3 class="text-lg sm:text-xl font-bold text-navy-900 leading-snug">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-accent-blue dark:text-blue-300 text-xs font-semibold mb-2" data-i18n="edu1Badge">Graduate Study</span>
+                <h3 class="text-lg sm:text-xl font-bold text-navy-900 dark:text-white leading-snug" data-i18n="edu1Title">
                   MA Candidate in Public Relations and Strategic Communication
                 </h3>
-                <p class="text-sm font-semibold text-slate-600 mt-1.5">Addis Ababa University</p>
+                <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1.5" data-i18n="edu1Inst">Addis Ababa University</p>
               </div>
             </div>
           </article>
 
-          <article class="rounded-2xl bg-white border border-slate-200 p-7 shadow-sm hover:shadow-md transition">
+          <article class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 p-7 shadow-sm hover:shadow-md transition">
             <div class="flex items-start gap-4">
-              <div class="w-12 h-12 rounded-xl bg-amber-50 text-accent-gold flex items-center justify-center shrink-0">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-accent-gold flex items-center justify-center shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
               </div>
               <div>
-                <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold mb-2">2021 – 2024</span>
-                <h3 class="text-lg sm:text-xl font-bold text-navy-900 leading-snug">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 text-xs font-semibold mb-2">2021 – 2024</span>
+                <h3 class="text-lg sm:text-xl font-bold text-navy-900 dark:text-white leading-snug" data-i18n="edu2Title">
                   Bachelor of Arts in Journalism and Communication
                 </h3>
-                <p class="text-sm font-semibold text-slate-600 mt-1.5">Salale University</p>
+                <p class="text-sm font-semibold text-slate-600 dark:text-slate-400 mt-1.5" data-i18n="edu2Inst">Salale University</p>
               </div>
             </div>
           </article>
@@ -414,66 +463,66 @@
     </section>
 
     <!-- Professional Experience Section -->
-    <section id="experience" class="py-16 sm:py-24 bg-white">
+    <section id="experience" class="py-16 sm:py-24 bg-white dark:bg-navy-950 transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 sm:mb-12">
           <div class="w-12 h-1 bg-accent-gold rounded-full mb-4"></div>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">Professional Experience</h2>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight" data-i18n="expHeading">Professional Experience</h2>
         </div>
 
         <div class="space-y-6">
           <!-- Ethio telecom -->
-          <article class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm hover:border-blue-200 transition">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <article class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm hover:border-blue-200 dark:hover:border-blue-500/40 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
               <div>
-                <h3 class="text-xl font-bold text-navy-900">Content Creative Analyst</h3>
-                <p class="text-sm font-semibold text-accent-blue mt-0.5">Ethio telecom</p>
+                <h3 class="text-xl font-bold text-navy-900 dark:text-white" data-i18n="exp0Role">Content Creative Analyst</h3>
+                <p class="text-sm font-semibold text-accent-blue dark:text-blue-400 mt-0.5" data-i18n="exp0Org">Ethio telecom</p>
               </div>
-              <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+              <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold" data-i18n="exp0Date">
                 February 2026 – April 2026
               </span>
             </div>
-            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc pl-5 marker:text-accent-blue">
-              <li>Analyzed audience engagement, messaging performance, and content trends to support strategic communication initiatives.</li>
-              <li>Developed creative written and multimedia content concepts aligned with brand standards and audience expectations.</li>
-              <li>Collaborated with communication teams to review, refine, and optimize campaign materials for clarity and impact.</li>
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 list-disc ps-5 marker:text-accent-blue dark:marker:text-blue-400">
+              <li data-i18n="exp0B1">Analyzed audience engagement, messaging performance, and content trends to support strategic communication initiatives.</li>
+              <li data-i18n="exp0B2">Developed creative written and multimedia content concepts aligned with brand standards and audience expectations.</li>
+              <li data-i18n="exp0B3">Collaborated with communication teams to review, refine, and optimize campaign materials for clarity and impact.</li>
             </ul>
           </article>
 
           <!-- Salale University -->
-          <article class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm hover:border-blue-200 transition">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <article class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm hover:border-blue-200 dark:hover:border-blue-500/40 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
               <div>
-                <h3 class="text-xl font-bold text-navy-900">Assistant Lecturer</h3>
-                <p class="text-sm font-semibold text-accent-blue mt-0.5">Salale University</p>
+                <h3 class="text-xl font-bold text-navy-900 dark:text-white" data-i18n="exp1Role">Assistant Lecturer</h3>
+                <p class="text-sm font-semibold text-accent-blue dark:text-blue-400 mt-0.5" data-i18n="exp1Org">Salale University</p>
               </div>
-              <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+              <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold" data-i18n="exp1Date">
                 July 2024 – July 2025
               </span>
             </div>
-            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc pl-5 marker:text-accent-blue">
-              <li>Delivered undergraduate courses in Journalism and Communication, integrating theoretical instruction with practical media exercises.</li>
-              <li>Participated in curriculum development and institutional training programs, including the Higher Diploma Program (HDP), to elevate instructional quality.</li>
-              <li>Assisted department-level research initiatives, seminar organization, and university outreach activities.</li>
-              <li>Created and managed digital educational content using multimedia platforms to improve student engagement.</li>
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 list-disc ps-5 marker:text-accent-blue dark:marker:text-blue-400">
+              <li data-i18n="exp1B1">Delivered undergraduate courses in Journalism and Communication, integrating theoretical instruction with practical media exercises.</li>
+              <li data-i18n="exp1B2">Participated in curriculum development and institutional training programs, including the Higher Diploma Program (HDP), to elevate instructional quality.</li>
+              <li data-i18n="exp1B3">Assisted department-level research initiatives, seminar organization, and university outreach activities.</li>
+              <li data-i18n="exp1B4">Created and managed digital educational content using multimedia platforms to improve student engagement.</li>
             </ul>
           </article>
 
           <!-- OBN -->
-          <article class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm hover:border-blue-200 transition">
-            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+          <article class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-navy-900 p-6 sm:p-8 shadow-sm hover:border-blue-200 dark:hover:border-blue-500/40 transition">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 mb-5 border-b border-slate-100 dark:border-white/10">
               <div>
-                <h3 class="text-xl font-bold text-navy-900">Journalism Intern</h3>
-                <p class="text-sm font-semibold text-accent-blue mt-0.5">Oromia Broadcasting Network (OBN)</p>
+                <h3 class="text-xl font-bold text-navy-900 dark:text-white" data-i18n="exp2Role">Journalism Intern</h3>
+                <p class="text-sm font-semibold text-accent-blue dark:text-blue-400 mt-0.5" data-i18n="exp2Org">Oromia Broadcasting Network (OBN)</p>
               </div>
-              <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-semibold">
+              <span class="inline-flex items-center self-start sm:self-auto px-3 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-200 text-xs font-semibold" data-i18n="exp2Date">
                 July 2023 – September 2023
               </span>
             </div>
-            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 list-disc pl-5 marker:text-accent-blue">
-              <li>Conducted interviews, wrote and edited news articles, and produced multimedia content for online and print publications.</li>
-              <li>Participated in daily newsroom operations, gaining direct experience in broadcast standards and editorial workflows.</li>
-              <li>Practiced journalistic ethics, strict deadline management, and collaborative reporting in a fast-paced media environment.</li>
+            <ul class="space-y-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 list-disc ps-5 marker:text-accent-blue dark:marker:text-blue-400">
+              <li data-i18n="exp2B1">Conducted interviews, wrote and edited news articles, and produced multimedia content for online and print publications.</li>
+              <li data-i18n="exp2B2">Participated in daily newsroom operations, gaining direct experience in broadcast standards and editorial workflows.</li>
+              <li data-i18n="exp2B3">Practiced journalistic ethics, strict deadline management, and collaborative reporting in a fast-paced media environment.</li>
             </ul>
           </article>
         </div>
@@ -481,67 +530,65 @@
     </section>
 
     <!-- Community & Volunteer Experience Section -->
-    <section id="community" class="py-16 sm:py-24 bg-[#F3F5F9] border-y border-slate-200/70">
+    <section id="community" class="py-16 sm:py-24 bg-[#F3F5F9] dark:bg-navy-900/60 border-y border-slate-200/70 dark:border-white/10 transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 sm:mb-12">
           <div class="w-12 h-1 bg-accent-gold rounded-full mb-4"></div>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">Community &amp; Volunteer Experience</h2>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight" data-i18n="commHeading">Community &amp; Volunteer Experience</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <article class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 p-6 shadow-sm flex flex-col justify-between">
             <div>
-              <div class="w-11 h-11 rounded-xl bg-blue-50 text-accent-blue flex items-center justify-center mb-4">
+              <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950 text-accent-blue dark:text-blue-400 flex items-center justify-center mb-4">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                 </svg>
               </div>
-              <h3 class="text-lg font-bold text-navy-900">University Outreach &amp; Seminar Coordination</h3>
-              <p class="text-xs font-semibold text-accent-blue mt-1">Salale University Community Engagement</p>
-              <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              <h3 class="text-lg font-bold text-navy-900 dark:text-white" data-i18n="comm1Title">University Outreach &amp; Seminar Coordination</h3>
+              <p class="text-xs font-semibold text-accent-blue dark:text-blue-400 mt-1" data-i18n="comm1Org">Salale University Community Engagement</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed" data-i18n="comm1Desc">
                 Coordinated departmental seminars and university outreach initiatives that bridged academic communication scholarship with local student and community audiences.
               </p>
             </div>
           </article>
 
-          <article class="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+          <article class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 p-6 shadow-sm flex flex-col justify-between">
             <div>
-              <div class="w-11 h-11 rounded-xl bg-amber-50 text-accent-gold flex items-center justify-center mb-4">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-accent-gold flex items-center justify-center mb-4">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h3 class="text-lg font-bold text-navy-900">Digital Sports Media &amp; Storytelling</h3>
-              <p class="text-xs font-semibold text-accent-blue mt-1">ABDI SPORT Community Platform</p>
-              <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+              <h3 class="text-lg font-bold text-navy-900 dark:text-white" data-i18n="comm2Title">Digital Sports Media &amp; Storytelling</h3>
+              <p class="text-xs font-semibold text-accent-blue dark:text-blue-400 mt-1" data-i18n="comm2Org">ABDI SPORT Community Platform</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed" data-i18n="comm2Desc">
                 Produces and manages digital sports video content and commentary to inform, engage, and connect sports enthusiasts across online communities.
               </p>
             </div>
           </article>
-
-
         </div>
       </div>
     </section>
 
     <!-- Skills & Certifications Section (Interactive Tabs) -->
-    <section id="skills" class="py-16 sm:py-24 bg-white">
+    <section id="skills" class="py-16 sm:py-24 bg-white dark:bg-navy-950 transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
           <div>
             <div class="w-12 h-1 bg-accent-gold rounded-full mb-4"></div>
-            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">Skills &amp; Certifications</h2>
+            <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight" data-i18n="skillsHeading">Skills &amp; Certifications</h2>
           </div>
 
           <!-- Interactive Category Switcher -->
           <div class="inline-flex flex-wrap gap-2" role="tablist" aria-label="Skills and certifications categories">
-            <button type="button" role="tab" aria-selected="true" data-tab="capabilities" class="skill-tab tab-btn-active px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 transition">
+            <button type="button" role="tab" aria-selected="true" data-tab="capabilities" class="skill-tab tab-btn-active px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-white/15 transition" data-i18n="tabCapabilities">
               Core Capabilities
             </button>
-            <button type="button" role="tab" aria-selected="false" data-tab="certifications" class="skill-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-navy-900 transition">
+            <button type="button" role="tab" aria-selected="false" data-tab="certifications" class="skill-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-navy-900 dark:hover:border-blue-400 transition" data-i18n="tabCertifications">
               Certifications
             </button>
-            <button type="button" role="tab" aria-selected="false" data-tab="languages" class="skill-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 text-slate-600 hover:border-navy-900 transition">
+            <button type="button" role="tab" aria-selected="false" data-tab="languages" class="skill-tab px-4 py-2 rounded-full text-sm font-semibold border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:border-navy-900 dark:hover:border-blue-400 transition" data-i18n="tabLanguages">
               Languages
             </button>
           </div>
@@ -549,81 +596,81 @@
 
         <!-- Tab Panel: Core Capabilities -->
         <div id="panel-capabilities" class="skill-panel grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-7">
-            <h3 class="text-lg font-bold text-navy-900 mb-4">Technical &amp; Media Skills</h3>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6 sm:p-7">
+            <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-4" data-i18n="techSkillsTitle">Technical &amp; Media Skills</h3>
             <div class="flex flex-wrap gap-2.5">
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Public Relations</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Project Management</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Social Media Management</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Content Creation</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Media Production Process</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Video &amp; Audio Editing</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Classroom Instruction</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Digital Literacy</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Editing</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skPr">Public Relations</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skPm">Project Management</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skSmm">Social Media Management</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skContent">Content Creation</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skMedia">Media Production Process</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skVideo">Video &amp; Audio Editing</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skTeach">Classroom Instruction</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skDigital">Digital Literacy</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="skEdit">Editing</span>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 sm:p-7">
-            <h3 class="text-lg font-bold text-navy-900 mb-4">Professional &amp; Soft Skills</h3>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6 sm:p-7">
+            <h3 class="text-lg font-bold text-navy-900 dark:text-white mb-4" data-i18n="softSkillsTitle">Professional &amp; Soft Skills</h3>
             <div class="flex flex-wrap gap-2.5">
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Communication</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Teamwork</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Problem Solving</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Adaptability</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Creativity</span>
-              <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-sm font-medium text-slate-800">Attention to Detail</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="ssComm">Communication</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="ssTeam">Teamwork</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="ssProb">Problem Solving</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="ssAdapt">Adaptability</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="ssCreate">Creativity</span>
+              <span class="px-3.5 py-1.5 rounded-full bg-white dark:bg-navy-800 border border-slate-200 dark:border-white/10 text-sm font-medium text-slate-800 dark:text-slate-200" data-i18n="ssDetail">Attention to Detail</span>
             </div>
           </div>
         </div>
 
         <!-- Tab Panel: Certifications -->
         <div id="panel-certifications" class="skill-panel hidden grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-            <h3 class="text-base font-bold text-navy-900">Higher Diploma Program (HDP)</h3>
-            <p class="text-sm text-accent-blue font-medium mt-1">Salale University</p>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white" data-i18n="cert1Title">Higher Diploma Program (HDP)</h3>
+            <p class="text-sm text-accent-blue dark:text-blue-400 font-medium mt-1" data-i18n="cert1Org">Salale University</p>
           </div>
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-            <h3 class="text-base font-bold text-navy-900">Master Class for Teaching Online (Open edX)</h3>
-            <p class="text-sm text-accent-blue font-medium mt-1">Ministry of Education &amp; Arizona State University (USA)</p>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white" data-i18n="cert2Title">Master Class for Teaching Online (Open edX)</h3>
+            <p class="text-sm text-accent-blue dark:text-blue-400 font-medium mt-1" data-i18n="cert2Org">Ministry of Education &amp; Arizona State University (USA)</p>
           </div>
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-            <h3 class="text-base font-bold text-navy-900">Android Developer Fundamentals</h3>
-            <p class="text-sm text-accent-blue font-medium mt-1">Udacity</p>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white" data-i18n="cert3Title">Android Developer Fundamentals</h3>
+            <p class="text-sm text-accent-blue dark:text-blue-400 font-medium mt-1">Udacity</p>
           </div>
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
-            <h3 class="text-base font-bold text-navy-900">Data Analysis Fundamentals &amp; 4 Additional Certificates</h3>
-            <p class="text-sm text-accent-blue font-medium mt-1">Udacity</p>
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6">
+            <h3 class="text-base font-bold text-navy-900 dark:text-white" data-i18n="cert4Title">Data Analysis Fundamentals &amp; 4 Additional Certificates</h3>
+            <p class="text-sm text-accent-blue dark:text-blue-400 font-medium mt-1">Udacity</p>
           </div>
         </div>
 
         <!-- Tab Panel: Languages -->
         <div id="panel-languages" class="skill-panel hidden grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-base font-bold text-navy-900">Afaan Oromo</h3>
-              <span class="text-xs font-bold uppercase tracking-wider text-accent-blue">Native</span>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white" data-i18n="langOromo">Afaan Oromo</h3>
+              <span class="text-xs font-bold uppercase tracking-wider text-accent-blue dark:text-blue-400" data-i18n="levelNative">Native</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-              <div class="h-full w-full bg-navy-900 rounded-full"></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+              <div class="h-full w-full bg-navy-900 dark:bg-blue-400 rounded-full"></div>
             </div>
           </div>
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-base font-bold text-navy-900">Amharic</h3>
-              <span class="text-xs font-bold uppercase tracking-wider text-accent-blue">Fluent</span>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white" data-i18n="langAmharic">Amharic</h3>
+              <span class="text-xs font-bold uppercase tracking-wider text-accent-blue dark:text-blue-400" data-i18n="levelFluent">Fluent</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-              <div class="h-full w-[94%] bg-accent-blue rounded-full"></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+              <div class="h-full w-[94%] bg-accent-blue dark:bg-blue-500 rounded-full"></div>
             </div>
           </div>
-          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-navy-900 p-6">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-base font-bold text-navy-900">English</h3>
-              <span class="text-xs font-bold uppercase tracking-wider text-accent-blue">Fluent</span>
+              <h3 class="text-base font-bold text-navy-900 dark:text-white" data-i18n="langEnglish">English</h3>
+              <span class="text-xs font-bold uppercase tracking-wider text-accent-blue dark:text-blue-400" data-i18n="levelFluent">Fluent</span>
             </div>
-            <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-              <div class="h-full w-[94%] bg-accent-blue rounded-full"></div>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-white/10 overflow-hidden">
+              <div class="h-full w-[94%] bg-accent-blue dark:bg-blue-500 rounded-full"></div>
             </div>
           </div>
         </div>
@@ -631,25 +678,25 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-16 sm:py-24 bg-[#F3F5F9] border-t border-slate-200/70">
+    <section id="contact" class="py-16 sm:py-24 bg-[#F3F5F9] dark:bg-navy-900/60 border-t border-slate-200/70 dark:border-white/10 transition-colors">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-10 sm:mb-12">
           <div class="w-12 h-1 bg-accent-gold rounded-full mb-4"></div>
-          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">Contact</h2>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white tracking-tight" data-i18n="contactHeading">Contact</h2>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
           <!-- Contact Info & Social Media Logos Panel -->
-          <div class="lg:col-span-5 rounded-2xl bg-navy-900 text-white p-7 sm:p-8 flex flex-col justify-between shadow-lg">
+          <div class="lg:col-span-5 rounded-2xl bg-navy-900 dark:bg-navy-900 text-white p-7 sm:p-8 flex flex-col justify-between shadow-lg border border-transparent dark:border-white/10">
             <div>
-              <h3 class="font-editorial text-2xl font-bold text-white">Get in Touch</h3>
-              <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              <h3 class="font-editorial text-2xl font-bold text-white" data-i18n="contactSub">Get in Touch</h3>
+              <p class="text-sm text-slate-300 mt-2 leading-relaxed" data-i18n="contactDesc">
                 Available for communication consulting, academic collaboration, media production, and public relations projects.
               </p>
 
               <div class="mt-7 space-y-4 text-sm">
                 <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
-                  <a href="mailto:abdisadere@gmail.com" class="flex items-center gap-3 text-slate-100 hover:text-blue-200 transition break-all">
+                  <a href="mailto:abdisadere@gmail.com" class="flex items-center gap-3 text-slate-100 hover:text-blue-200 transition break-all" dir="ltr">
                     <svg class="w-5 h-5 text-accent-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
@@ -661,12 +708,13 @@
                     aria-label="Copy email address"
                     title="Copy email"
                     class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white shrink-0 transition"
+                    data-i18n="btnCopy"
                   >
                     Copy
                   </button>
                 </div>
 
-                <a href="tel:+251936369225" class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 text-slate-100 hover:bg-white/10 transition">
+                <a href="tel:+251936369225" class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 text-slate-100 hover:bg-white/10 transition" dir="ltr">
                   <svg class="w-5 h-5 text-accent-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                   </svg>
@@ -678,7 +726,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
-                  <span>Addis Ababa, Ethiopia</span>
+                  <span data-i18n="locationLabel">Addis Ababa, Ethiopia</span>
                 </div>
               </div>
             </div>
@@ -686,186 +734,90 @@
             <!-- Social Media Logos ONLY (No text list) -->
             <div class="mt-8 pt-6 border-t border-white/15">
               <div class="flex flex-wrap items-center gap-3" aria-label="Social media profiles">
-                <!-- Facebook -->
-                <a
-                  href="https://www.facebook.com/share/1DumTxobBg/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  title="Facebook"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#1877F2] hover:border-[#1877F2] hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4z" />
-                  </svg>
+                <a href="https://www.facebook.com/share/1DumTxobBg/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#1877F2] hover:border-[#1877F2] hover:-translate-y-0.5 transition">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4z" /></svg>
                 </a>
-
-                <!-- Telegram -->
-                <a
-                  href="https://t.me/abdeeko"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Telegram"
-                  title="Telegram"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#229ED9] hover:border-[#229ED9] hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M21.6 4.2L18.4 19c-.2 1-.8 1.2-1.6.7l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7 13.2l-4.4-1.4c-1-.3-1-1 .2-1.5L20 3.7c.9-.3 1.8.2 1.6.5z" />
-                  </svg>
+                <a href="https://t.me/abdeeko" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#229ED9] hover:border-[#229ED9] hover:-translate-y-0.5 transition">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 4.2L18.4 19c-.2 1-.8 1.2-1.6.7l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.8.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7 13.2l-4.4-1.4c-1-.3-1-1 .2-1.5L20 3.7c.9-.3 1.8.2 1.6.5z" /></svg>
                 </a>
-
-                <!-- LinkedIn -->
-                <a
-                  href="https://www.linkedin.com/in/abdisa-dereje-0a74b8326"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5.2 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 10h3.4v10.5H3.5zM9 10h3.3v1.4h.1a3.6 3.6 0 0 1 3.2-1.7c3.4 0 4 2.2 4 5v5.8h-3.4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2H9z" />
-                  </svg>
+                <a href="https://www.linkedin.com/in/abdisa-dereje-0a74b8326" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#0A66C2] hover:border-[#0A66C2] hover:-translate-y-0.5 transition">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM3.5 10h3.4v10.5H3.5zM9 10h3.3v1.4h.1a3.6 3.6 0 0 1 3.2-1.7c3.4 0 4 2.2 4 5v5.8h-3.4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2H9z" /></svg>
                 </a>
-
-                <!-- WhatsApp -->
-                <a
-                  href="https://wa.me/251936369225"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                  title="WhatsApp"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#25D366] hover:border-[#25D366] hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2.5a9.2 9.2 0 0 0-7.9 13.9L3 21l4.8-1.2A9.2 9.2 0 1 0 12 2.5zm0 16.7a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.8.7.8-2.7-.2-.3A7.4 7.4 0 1 1 12 19.2zm4.1-5.5c-.2-.1-1.3-.7-1.5-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.4s0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3s-.8.8-.8 1.9.8 2.2.9 2.4a9.3 9.3 0 0 0 3.6 3.2c.5.2.9.4 1.2.5.5.2 1 .2 1.4.1.4-.1 1.3-.5 1.5-1s.2-.9.2-1-.2-.2-.4-.3z" />
-                  </svg>
+                <a href="https://wa.me/251936369225" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#25D366] hover:border-[#25D366] hover:-translate-y-0.5 transition">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.2 9.2 0 0 0-7.9 13.9L3 21l4.8-1.2A9.2 9.2 0 1 0 12 2.5zm0 16.7a7.4 7.4 0 0 1-3.8-1l-.3-.2-2.8.7.8-2.7-.2-.3A7.4 7.4 0 1 1 12 19.2zm4.1-5.5c-.2-.1-1.3-.7-1.5-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a6 6 0 0 1-1.8-1.1 6.7 6.7 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5c.1-.2.2-.3.2-.4s0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3s-.8.8-.8 1.9.8 2.2.9 2.4a9.3 9.3 0 0 0 3.6 3.2c.5.2.9.4 1.2.5.5.2 1 .2 1.4.1.4-.1 1.3-.5 1.5-1s.2-.9.2-1-.2-.2-.4-.3z" /></svg>
                 </a>
-
-                <!-- Instagram -->
-                <a
-                  href="https://www.instagram.com/abdeeko1?gwpx=MTV5b3IzcWpjYjc4bg=="
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  title="Instagram"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#E1306C] hover:border-[#E1306C] hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                  </svg>
+                <a href="https://www.instagram.com/abdeeko1?gwpx=MTV5b3IzcWpjYjc4bg==" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#E1306C] hover:border-[#E1306C] hover:-translate-y-0.5 transition">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
                 </a>
-
-                <!-- ResearchGate -->
-                <a
-                  href="https://www.researchgate.net/profile/Abdisa-Dereje-2"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ResearchGate"
-                  title="ResearchGate"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#00CCBB] hover:border-[#00CCBB] hover:text-navy-950 hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <text x="12" y="16.5" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13">RG</text>
-                  </svg>
+                <a href="https://www.researchgate.net/profile/Abdisa-Dereje-2" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate" title="ResearchGate" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#00CCBB] hover:border-[#00CCBB] hover:text-navy-950 hover:-translate-y-0.5 transition">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="16.5" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="13">RG</text></svg>
                 </a>
-
-                <!-- X -->
-                <a
-                  href="https://x.com/abdisadere"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="X"
-                  title="X"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-black hover:border-white/40 hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
+                <a href="https://x.com/abdisadere" target="_blank" rel="noopener noreferrer" aria-label="X" title="X" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-black hover:border-white/40 hover:-translate-y-0.5 transition">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
                 </a>
-
-                <!-- Pinterest -->
-                <a
-                  href="https://pin.it/2zOdnvW6V"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Pinterest"
-                  title="Pinterest"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#E60023] hover:border-[#E60023] hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.356 9.327-.088-.792-.167-2.008.035-2.872.182-.78 1.175-4.978 1.175-4.978s-.3-.6-.3-1.487c0-1.393.808-2.433 1.813-2.433.855 0 1.268.642 1.268 1.411 0 .86-.547 2.145-.83 3.337-.236.998.5 1.812 1.483 1.812 1.78 0 3.149-1.877 3.149-4.585 0-2.397-1.723-4.074-4.183-4.074-2.849 0-4.522 2.137-4.522 4.346 0 .861.331 1.784.745 2.286a.3.3 0 01.069.288c-.076.316-.244.998-.278 1.137-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z" />
-                  </svg>
+                <a href="https://pin.it/2zOdnvW6V" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-[#E60023] hover:border-[#E60023] hover:-translate-y-0.5 transition">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.017 2C6.486 2 2 6.486 2 12.017c0 4.242 2.636 7.868 6.356 9.327-.088-.792-.167-2.008.035-2.872.182-.78 1.175-4.978 1.175-4.978s-.3-.6-.3-1.487c0-1.393.808-2.433 1.813-2.433.855 0 1.268.642 1.268 1.411 0 .86-.547 2.145-.83 3.337-.236.998.5 1.812 1.483 1.812 1.78 0 3.149-1.877 3.149-4.585 0-2.397-1.723-4.074-4.183-4.074-2.849 0-4.522 2.137-4.522 4.346 0 .861.331 1.784.745 2.286a.3.3 0 01.069.288c-.076.316-.244.998-.278 1.137-.044.183-.145.222-.335.134-1.249-.581-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.531 0 10.017-4.486 10.017-10.017C22.034 6.486 17.548 2 12.017 2z" /></svg>
                 </a>
-
-                <!-- Threads -->
-                <a
-                  href="https://www.threads.com/@abdeeko1"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Threads"
-                  title="Threads"
-                  class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-black hover:border-white/40 hover:-translate-y-0.5 transition"
-                >
-                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 013.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 00-2.215-.221z" />
-                  </svg>
+                <a href="https://www.threads.com/@abdeeko1" target="_blank" rel="noopener noreferrer" aria-label="Threads" title="Threads" class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white hover:bg-black hover:border-white/40 hover:-translate-y-0.5 transition">
+                  <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 013.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 00-2.215-.221z" /></svg>
                 </a>
               </div>
             </div>
           </div>
 
           <!-- Contact Form Panel -->
-          <div class="lg:col-span-7 rounded-2xl bg-white border border-slate-200 p-7 sm:p-8 shadow-sm">
-            <h3 class="text-xl font-bold text-navy-900 mb-5">Send a Message</h3>
+          <div class="lg:col-span-7 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-white/10 p-7 sm:p-8 shadow-sm">
+            <h3 class="text-xl font-bold text-navy-900 dark:text-white mb-5" data-i18n="formTitle">Send a Message</h3>
             <form id="contactForm" class="space-y-4" novalidate>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="senderName" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Name</label>
+                  <label for="senderName" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5" data-i18n="formNameLabel">Your Name</label>
                   <input
                     id="senderName"
                     name="senderName"
                     type="text"
                     required
                     placeholder="Full name"
-                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-navy-900 focus:bg-white focus:border-accent-blue focus:ring-2 focus:ring-blue-100 outline-none transition"
+                    data-i18n-placeholder="formNamePh"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50/50 dark:bg-navy-950 text-sm text-navy-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-navy-950 focus:border-accent-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 outline-none transition"
                   />
                 </div>
                 <div>
-                  <label for="senderEmail" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Email</label>
+                  <label for="senderEmail" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5" data-i18n="formEmailLabel">Your Email</label>
                   <input
                     id="senderEmail"
                     name="senderEmail"
                     type="email"
                     required
                     placeholder="name@example.com"
-                    class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-navy-900 focus:bg-white focus:border-accent-blue focus:ring-2 focus:ring-blue-100 outline-none transition"
+                    data-i18n-placeholder="formEmailPh"
+                    class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50/50 dark:bg-navy-950 text-sm text-navy-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-navy-950 focus:border-accent-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 outline-none transition"
                   />
                 </div>
               </div>
 
               <div>
-                <label for="senderSubject" class="block text-sm font-semibold text-slate-700 mb-1.5">Subject</label>
+                <label for="senderSubject" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5" data-i18n="formSubjectLabel">Subject</label>
                 <input
                   id="senderSubject"
                   name="senderSubject"
                   type="text"
                   placeholder="Collaboration, inquiry, or consultation"
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-navy-900 focus:bg-white focus:border-accent-blue focus:ring-2 focus:ring-blue-100 outline-none transition"
+                  data-i18n-placeholder="formSubjectPh"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50/50 dark:bg-navy-950 text-sm text-navy-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-navy-950 focus:border-accent-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 outline-none transition"
                 />
               </div>
 
               <div>
-                <label for="senderMessage" class="block text-sm font-semibold text-slate-700 mb-1.5">Message</label>
+                <label for="senderMessage" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5" data-i18n="formMsgLabel">Message</label>
                 <textarea
                   id="senderMessage"
                   name="senderMessage"
                   rows="5"
                   required
                   placeholder="Write your message here..."
-                  class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50/50 text-sm text-navy-900 focus:bg-white focus:border-accent-blue focus:ring-2 focus:ring-blue-100 outline-none transition resize-y"
+                  data-i18n-placeholder="formMsgPh"
+                  class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50/50 dark:bg-navy-950 text-sm text-navy-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-navy-950 focus:border-accent-blue focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 outline-none transition resize-y"
                 ></textarea>
               </div>
 
@@ -873,9 +825,9 @@
 
               <button
                 type="submit"
-                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy-900 hover:bg-accent-blue text-white text-sm font-semibold transition shadow-sm"
+                class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-navy-900 dark:bg-accent-blue hover:bg-accent-blue dark:hover:bg-accent-blueDark text-white text-sm font-semibold transition shadow-sm"
               >
-                <span>Send Email</span>
+                <span data-i18n="formSubmit">Send Email</span>
                 <span aria-hidden="true">↗</span>
               </button>
             </form>
@@ -888,12 +840,12 @@
   <!-- Footer -->
   <footer class="bg-navy-950 text-slate-300 py-8 border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-      <p>© <span id="currentYear">2026</span> Abdisa Dereje. All rights reserved.</p>
+      <p>© <span id="currentYear">2026</span> <span data-i18n="footerRights">Abdisa Dereje. All rights reserved.</span></p>
       <div class="flex items-center gap-5">
-        <button type="button" data-download-cv class="text-slate-300 hover:text-white transition font-medium">
+        <button type="button" data-download-cv class="text-slate-300 hover:text-white transition font-medium" data-i18n="btnDownloadCvPdf">
           Download CV (PDF)
         </button>
-        <a href="#home" class="text-slate-300 hover:text-white transition font-medium">Back to top ↑</a>
+        <a href="#home" class="text-slate-300 hover:text-white transition font-medium" data-i18n="backToTop">Back to top ↑</a>
       </div>
     </div>
   </footer>
@@ -903,14 +855,652 @@
     id="toast"
     role="status"
     aria-live="polite"
-    class="fixed bottom-5 right-5 z-50 max-w-xs rounded-xl bg-navy-900 text-white px-4 py-3 text-sm font-medium shadow-xl border border-white/15 transition-all duration-300 toast-exit"
+    class="fixed bottom-5 end-5 z-50 max-w-xs rounded-xl bg-navy-900 dark:bg-navy-800 text-white px-4 py-3 text-sm font-medium shadow-xl border border-white/15 transition-all duration-300 toast-exit"
   ></div>
 
   <script>
     (function () {
-      // Embedded CV PDF payload (replaced with real base64 in standalone build, or uses external file path in deployable zip)
       const CV_PDF_BASE64 = "__CV_PDF_BASE64__";
       const CV_EXTERNAL_PATH = "Abdisa_Dereje_CV.pdf";
+
+      // Complete 4-language dictionary (English, Afaan Oromoo, Amharic, Arabic)
+      const TRANSLATIONS = {
+        en: {
+          dir: 'ltr',
+          brandName: 'Abdisa Dereje',
+          brandTag: 'Communication & PR',
+          navAbout: 'About Me',
+          navEducation: 'Education',
+          navExperience: 'Experience',
+          navCommunity: 'Community',
+          navSkills: 'Skills',
+          navContact: 'Contact',
+          navDownloadCv: 'Download CV',
+          themeSystem: 'System',
+          themeLight: 'Light',
+          themeDark: 'Dark',
+          locationLabel: 'Addis Ababa, Ethiopia',
+          mastheadFields: 'Journalism · Public Relations · Strategic Communication',
+          heroName: 'Abdisa Dereje',
+          heroSubtitle: 'Journalism & Communication Professional · University Lecturer · MA Candidate in Public Relations and Strategic Communication',
+          heroIntro: 'Multilingual communication specialist combining university-level instruction, broadcast newsroom experience, media production, and strategic public relations research to help institutions communicate with clarity, integrity, and public trust.',
+          btnDownloadCvPdf: 'Download CV (PDF)',
+          btnContactMe: 'Contact Me',
+          stat1Title: '3 Languages',
+          stat1Sub: 'Afaan Oromo, Amharic, English',
+          stat2Title: 'Academia & Media',
+          stat2Sub: 'Ethio telecom, Salale Univ. & OBN',
+          stat3Title: 'MA Candidate',
+          stat3Sub: 'Addis Ababa University',
+          studioBadge: 'Broadcast & Media Studio',
+          fullName: 'Abdisa Dereje Gedefa',
+          studioTag: 'PR & Journalism',
+          aboutHeading: 'About Me',
+          profileRole: 'Public Relations & Strategic Communication',
+          langOromo: 'Afaan Oromo',
+          langAmharic: 'Amharic',
+          langEnglish: 'English',
+          levelNative: 'Native',
+          levelFluent: 'Fluent',
+          cvBoxTitle: 'Curriculum Vitae',
+          cvBoxDesc: 'Full academic and professional resume in PDF format.',
+          cvBoxBtn: 'Download My CV (PDF)',
+          bioP1: 'I am Abdisa Dereje Gedefa, a multilingual journalism and communication professional based in Addis Ababa, Ethiopia. I hold a Bachelor of Arts in Journalism and Communication from Salale University and am currently an MA Candidate in Public Relations and Strategic Communication at Addis Ababa University.',
+          bioP2: 'My career sits at the intersection of academic instruction, newsroom journalism, and strategic institutional communication. As an Assistant Lecturer at Salale University, I delivered undergraduate courses in Journalism and Communication that connected communication theory with practical media production. Beyond the classroom, I contributed to curriculum development, completed the Higher Diploma Program (HDP), supported departmental research and seminar organization, and created digital multimedia learning materials to strengthen student engagement.',
+          bioP3: 'I also bring hands-on broadcast and print newsroom experience from my journalism internship at Oromia Broadcasting Network (OBN), where I conducted interviews, wrote and edited news stories, and produced multimedia content for online and print platforms under fast-paced editorial deadlines. Working fluently across Afaan Oromo, Amharic, and English allows me to craft accurate, culturally resonant messaging and concise written and oral briefs for diverse audiences.',
+          bioP4: 'Across my teaching, media work, and graduate scholarship, I am dedicated to ethical journalism, effective public relations practice, digital literacy, and communication strategies that build durable trust between institutions and the communities they serve.',
+          researchHeading: 'Future Research Interests',
+          researchGateLink: 'ResearchGate Profile',
+          researchIntro: 'My research interest focuses on how strategic public relations and digital communication strengthen institutional credibility, public participation, and community trust. I am particularly interested in applying both qualitative and quantitative communication research methodologies, including research design, interviewing, data collection and analysis, and academic writing, to examine modern communication challenges.',
+          res1Title: 'Strategic Public Relations & Institutional Communication',
+          res1Desc: 'Evaluating how public institutions plan, manage, and measure strategic communication and reputation.',
+          res2Title: 'Digital & Social Media Communication',
+          res2Desc: 'Studying digital platforms, multimedia storytelling, and online public discourse.',
+          res3Title: 'Audience & Stakeholder Engagement',
+          res3Desc: 'Investigating two-way dialogue and how communication builds trust between organizations and communities.',
+          res4Title: 'Communication Research Methodology',
+          res4Desc: 'Qualitative and quantitative research design, interviewing, data analysis, and scholarly publishing.',
+          eduHeading: 'Education',
+          edu1Badge: 'Graduate Study',
+          edu1Title: 'MA Candidate in Public Relations and Strategic Communication',
+          edu1Inst: 'Addis Ababa University',
+          edu2Title: 'Bachelor of Arts in Journalism and Communication',
+          edu2Inst: 'Salale University',
+          expHeading: 'Professional Experience',
+          exp0Role: 'Content Creative Analyst',
+          exp0Org: 'Ethio telecom',
+          exp0Date: 'February 2026 – April 2026',
+          exp0B1: 'Analyzed audience engagement, messaging performance, and content trends to support strategic communication initiatives.',
+          exp0B2: 'Developed creative written and multimedia content concepts aligned with brand standards and audience expectations.',
+          exp0B3: 'Collaborated with communication teams to review, refine, and optimize campaign materials for clarity and impact.',
+          exp1Role: 'Assistant Lecturer',
+          exp1Org: 'Salale University',
+          exp1Date: 'July 2024 – July 2025',
+          exp1B1: 'Delivered undergraduate courses in Journalism and Communication, integrating theoretical instruction with practical media exercises.',
+          exp1B2: 'Participated in curriculum development and institutional training programs, including the Higher Diploma Program (HDP), to elevate instructional quality.',
+          exp1B3: 'Assisted department-level research initiatives, seminar organization, and university outreach activities.',
+          exp1B4: 'Created and managed digital educational content using multimedia platforms to improve student engagement.',
+          exp2Role: 'Journalism Intern',
+          exp2Org: 'Oromia Broadcasting Network (OBN)',
+          exp2Date: 'July 2023 – September 2023',
+          exp2B1: 'Conducted interviews, wrote and edited news articles, and produced multimedia content for online and print publications.',
+          exp2B2: 'Participated in daily newsroom operations, gaining direct experience in broadcast standards and editorial workflows.',
+          exp2B3: 'Practiced journalistic ethics, strict deadline management, and collaborative reporting in a fast-paced media environment.',
+          commHeading: 'Community & Volunteer Experience',
+          comm1Title: 'University Outreach & Seminar Coordination',
+          comm1Org: 'Salale University Community Engagement',
+          comm1Desc: 'Coordinated departmental seminars and university outreach initiatives that bridged academic communication scholarship with local student and community audiences.',
+          comm2Title: 'Digital Sports Media & Storytelling',
+          comm2Org: 'ABDI SPORT Community Platform',
+          comm2Desc: 'Produces and manages digital sports video content and commentary to inform, engage, and connect sports enthusiasts across online communities.',
+          skillsHeading: 'Skills & Certifications',
+          tabCapabilities: 'Core Capabilities',
+          tabCertifications: 'Certifications',
+          tabLanguages: 'Languages',
+          techSkillsTitle: 'Technical & Media Skills',
+          softSkillsTitle: 'Professional & Soft Skills',
+          skPr: 'Public Relations',
+          skPm: 'Project Management',
+          skSmm: 'Social Media Management',
+          skContent: 'Content Creation',
+          skMedia: 'Media Production Process',
+          skVideo: 'Video & Audio Editing',
+          skTeach: 'Classroom Instruction',
+          skDigital: 'Digital Literacy',
+          skEdit: 'Editing',
+          ssComm: 'Communication',
+          ssTeam: 'Teamwork',
+          ssProb: 'Problem Solving',
+          ssAdapt: 'Adaptability',
+          ssCreate: 'Creativity',
+          ssDetail: 'Attention to Detail',
+          cert1Title: 'Higher Diploma Program (HDP)',
+          cert1Org: 'Salale University',
+          cert2Title: 'Master Class for Teaching Online (Open edX)',
+          cert2Org: 'Ministry of Education & Arizona State University (USA)',
+          cert3Title: 'Android Developer Fundamentals',
+          cert4Title: 'Data Analysis Fundamentals & 4 Additional Certificates',
+          contactHeading: 'Contact',
+          contactSub: 'Get in Touch',
+          contactDesc: 'Available for communication consulting, academic collaboration, media production, and public relations projects.',
+          btnCopy: 'Copy',
+          formTitle: 'Send a Message',
+          formNameLabel: 'Your Name',
+          formNamePh: 'Full name',
+          formEmailLabel: 'Your Email',
+          formEmailPh: 'name@example.com',
+          formSubjectLabel: 'Subject',
+          formSubjectPh: 'Collaboration, inquiry, or consultation',
+          formMsgLabel: 'Message',
+          formMsgPh: 'Write your message here...',
+          formSubmit: 'Send Email',
+          footerRights: 'Abdisa Dereje. All rights reserved.',
+          backToTop: 'Back to top ↑',
+          toastCv: 'Downloading Abdisa_Dereje_CV.pdf...',
+          toastEmailCopied: 'Email copied: abdisadere@gmail.com',
+          toastMailOpen: 'Opening your email application...',
+          errRequired: 'Please complete your name, email address, and message.',
+          errEmail: 'Please enter a valid email address.',
+          okDraft: 'Your email draft is ready to send to abdisadere@gmail.com.'
+        },
+        om: {
+          dir: 'ltr',
+          brandName: 'Abdisa Dereje',
+          brandTag: 'Qunnamtii fi PR',
+          navAbout: 'Waa\'ee Koo',
+          navEducation: 'Barnoota',
+          navExperience: 'Muuxannoo',
+          navCommunity: 'Hawaasa',
+          navSkills: 'Ogummaa',
+          navContact: 'Quunnamtii',
+          navDownloadCv: 'CV Buufadhu',
+          themeSystem: 'Siistama',
+          themeLight: 'Ifaa',
+          themeDark: 'Dukkana',
+          locationLabel: 'Finfinnee, Itoophiyaa',
+          mastheadFields: 'Gaazexeessummaa · Hariiroo Uummataa · Qunnamtii Tarsiimoo',
+          heroName: 'Abdisa Dereje',
+          heroSubtitle: 'Ogeessa Gaazexeessummaa fi Qunnamtii · Barsiisaa Yuunivarsiitii · Kaadhimamaa MA Hariiroo Uummataa fi Qunnamtii Tarsiimoo',
+          heroIntro: 'Ogeessa qunnamtii afaanota hedduu dubbatu kan barsiisummaa yuunivarsiitii, muuxannoo kutaa oduu tamsaasaa, qophii miidiyaa fi qorannoo hariiroo uummataa walitti fiduun dhaabbileen iftoomina, amanamummaa fi amantaa hawaasaa akka ijaaran gargaaru.',
+          btnDownloadCvPdf: 'CV Buufadhu (PDF)',
+          btnContactMe: 'Na Quunnamaa',
+          stat1Title: 'Afaanota 3',
+          stat1Sub: 'Afaan Oromoo, Amaariffa, Ingiliffa',
+          stat2Title: 'Barnootaa fi Miidiyaa',
+          stat2Sub: 'Ethio telecom, Y. Salaalee fi OBN',
+          stat3Title: 'Kaadhimamaa MA',
+          stat3Sub: 'Yuunivarsiitii Finfinnee',
+          studioBadge: 'Istuudiyoo Tamsaasaa fi Miidiyaa',
+          fullName: 'Abdisa Dereje Gedefa',
+          studioTag: 'PR fi Gaazexeessummaa',
+          aboutHeading: 'Waa\'ee Koo',
+          profileRole: 'Hariiroo Uummataa fi Qunnamtii Tarsiimoo',
+          langOromo: 'Afaan Oromoo',
+          langAmharic: 'Amaariffa',
+          langEnglish: 'Ingiliffa',
+          levelNative: 'Afaan Dhalootaa',
+          levelFluent: 'Sirriitti',
+          cvBoxTitle: 'Seenaa Hojii (CV)',
+          cvBoxDesc: 'Seenaa barnootaa fi hojii guutuu bifa PDF tiin.',
+          cvBoxBtn: 'CV Koo Buufadhu (PDF)',
+          bioP1: 'Ani Abdisa Dereje Gedefa, ogeessa gaazexeessummaa fi qunnamtii afaanota sadii dubbatu kan Finfinnee, Itoophiyaa keessa jiraatuudha. Digirii jalqabaa (BA) Gaazexeessummaa fi Qunnamtiitiin Yuunivarsiitii Salaalee irraa kanan fudhadhe yoo ta\'u, yeroo ammaa Yuunivarsiitii Finfinneetti Kaadhimamaa Digirii Lammaffaa (MA) Hariiroo Uummataa fi Qunnamtii Tarsiimooti.',
+          bioP2: 'Hojii koo keessatti barsiisummaa yuunivarsiitii, gaazexeessummaa fi qunnamtii dhaabbataa walitti fida. Akka Gargaaraa Barsiisaa Yuunivarsiitii Salaaleetti, barnoota Gaazexeessummaa fi Qunnamtii yaad-rimee fi hojii miidiyaa qabatamaa walitti qabsiisuun barsiiseera. Kutaa barnootaa alatti immoo qophii sirna barnootaa irratti hirmaadheera, sagantaa Higher Diploma Program (HDP) xumureera, qorannoo muummee fi seminaara qindeessuun qabiyyee barnootaa dijitaalaa qopheesseera.',
+          bioP3: 'Akkasumas muuxannoo hojii kutaa oduu tamsaasaa fi maxxansaa Oromia Broadcasting Network (OBN) keessatti shaakala gaazexeessummaatiin argadheera. Achitti af-gaaffii gaggeessuu, oduu barreessuu fi gulaaluu, akkasumas qabiyyee maltimiidiyaa toora interneetii fi maxxansaaf qopheessuu irratti hojjedheera. Afaan Oromoo, Amaariffa fi Ingiliffa sirriitti dubbachuun koo ergaa sirrii fi aadaa hawaasaa eeggate qopheessuuf na gargaara.',
+          bioP4: 'Barsiisummaa, hojii miidiyaa fi qorannoo koo hundaan gaazexeessummaa naamusa qabu, hariiroo uummataa bu\'a qabeessa, hubannoo dijitaalaa fi tarsiimoo qunnamtii amantaa dhaabbilee fi hawaasaa cimsu irratti xiyyeeffadha.',
+          researchHeading: 'Fedhii Qorannoo Fuulduraa',
+          researchGateLink: 'Fuula ResearchGate',
+          researchIntro: 'Fedhiin qorannoo koo akkaataa hariiroon uummataa tarsiimoo fi qunnamtiin dijitaalaa amanamummaa dhaabbataa, hirmaannaa uummataa fi amantaa hawaasaa itti cimsan irratti xiyyeeffata. Keessattuu tooftaalee qorannoo qunnamtii qulqullinaa fi lakkoofsaa, kanneen akka saxaxa qorannoo, af-gaaffii, funaansa fi xiinxala ragaa, fi barreeffama qorannoo fayyadamuun rakkoolee qunnamtii ammayyaa qorachuun na hawwata.',
+          res1Title: 'Hariiroo Uummataa Tarsiimoo fi Qunnamtii Dhaabbataa',
+          res1Desc: 'Akkaataa dhaabbileen uummataa qunnamtii tarsiimoo fi maqaa gaarii itti karoorsan, hogganan fi madaalan qorachuu.',
+          res2Title: 'Qunnamtii Dijitaalaa fi Miidiyaa Hawaasaa',
+          res2Desc: 'Waltajjiiwwan dijitaalaa, seenessuu maltimiidiyaa fi marii hawaasaa toora interneetii qorachuu.',
+          res3Title: 'Hirmaannaa Dhaggeeffattootaa fi Qooda Fudhattootaa',
+          res3Desc: 'Marii gama lamaanii fi akkaataa qunnamtiin amantaa dhaabbilee fi hawaasa gidduutti itti ijaaru qorachuu.',
+          res4Title: 'Mala Qorannoo Qunnamtii',
+          res4Desc: 'Saxaxa qorannoo qulqullinaa fi lakkoofsaa, af-gaaffii, xiinxala ragaa fi maxxansa qorannoo.',
+          eduHeading: 'Barnoota',
+          edu1Badge: 'Barnoota Digirii Lammaffaa',
+          edu1Title: 'Kaadhimamaa MA Hariiroo Uummataa fi Qunnamtii Tarsiimoo',
+          edu1Inst: 'Yuunivarsiitii Finfinnee',
+          edu2Title: 'Digirii Jalqabaa (BA) Gaazexeessummaa fi Qunnamtii',
+          edu2Inst: 'Yuunivarsiitii Salaalee',
+          expHeading: 'Muuxannoo Hojii',
+          exp0Role: 'Xiinxalaa Qabiyyee Kalaqaa (Content Creative Analyst)',
+          exp0Org: 'Ethio telecom',
+          exp0Date: 'Guraandhala 2026 – Ebla 2026',
+          exp0B1: 'Hirmaannaa hordoftootaa, bu\'a qabeessummaa ergaa fi kallattii qabiyyee xiinxaluun tarsiimoo qunnamtii deeggareera.',
+          exp0B2: 'Yaadota qabiyyee barreeffamaa fi maltimiidiyaa kalaqaa sadarkaa maqaa dhaabbataa fi fedhii hawaasaa waliin walsiman qopheesseera.',
+          exp0B3: 'Gareewwan qunnamtii waliin ta\'uun qabiyyee duulaa qulqullinaa fi bu\'a qabeessummaa isaaniitiif gulaaleera.',
+          exp1Role: 'Gargaaraa Barsiisaa (Assistant Lecturer)',
+          exp1Org: 'Yuunivarsiitii Salaalee',
+          exp1Date: 'Adoolessa 2024 – Adoolessa 2025',
+          exp1B1: 'Koorsoota Gaazexeessummaa fi Qunnamtii digirii jalqabaa yaad-rimee fi shaakala miidiyaa walitti qabsiisuun barsiiseera.',
+          exp1B2: 'Qulqullina barnootaa fooyyessuuf qophii sirna barnootaa fi leenjii dhaabbataa kan akka Higher Diploma Program (HDP) irratti hirmaadheera.',
+          exp1B3: 'Qorannoo muummee, qophii seminaaraa fi tajaajila hawaasaa yuunivarsiitii deeggareera.',
+          exp1B4: 'Hirmaannaa barattootaa cimsuuf meeshaalee dijitaalaa fi maltimiidiyaa fayyadamuun qabiyyee barnootaa qopheesseera.',
+          exp2Role: 'Shaakala Gaazexeessummaa (Journalism Intern)',
+          exp2Org: 'Oromia Broadcasting Network (OBN)',
+          exp2Date: 'Adoolessa 2023 – Fulbaana 2023',
+          exp2B1: 'Af-gaaffii gaggeesseera, oduu barreessee gulaaleera, akkasumas qabiyyee maltimiidiyaa toora interneetii fi maxxansaaf qopheesseera.',
+          exp2B2: 'Hojii kutaa oduu guyyaa guyyaa irratti hirmaachuun muuxannoo sadarkaa tamsaasaa fi adeemsa gulaallii argadheera.',
+          exp2B3: 'Naamusa gaazexeessummaa, eegumsa yeroo fi hojii garee miidiyaa ariifataa keessatti shaakaleera.',
+          commHeading: 'Hirmaannaa Hawaasaa fi Tola Ooltummaa',
+          comm1Title: 'Tajaajila Hawaasaa Yuunivarsiitii fi Qindoomina Seminaaraa',
+          comm1Org: 'Hirmaannaa Hawaasaa Yuunivarsiitii Salaalee',
+          comm1Desc: 'Seminaarota muummee fi sagantaalee tajaajila hawaasaa yuunivarsiitii kanneen beekumsa qunnamtii barattootaa fi hawaasa naannoo waliin walqunnamsiisan qindeesseera.',
+          comm2Title: 'Miidiyaa Ispoortii Dijitaalaa fi Seenessuu',
+          comm2Org: 'Waltajjii Hawaasaa ABDI SPORT',
+          comm2Desc: 'Hordoftoota ispoortii toora interneetii odeeffachiisuu fi walqunnamsiisuuf qabiyyee viidiyoo fi xiinxala ispoortii qopheessaa fi hooggana.',
+          skillsHeading: 'Ogummaa fi Ragaawwan',
+          tabCapabilities: 'Ogummaawwan Ijoo',
+          tabCertifications: 'Ragaawwan Leenjii',
+          tabLanguages: 'Afaanota',
+          techSkillsTitle: 'Ogummaa Teeknikaa fi Miidiyaa',
+          softSkillsTitle: 'Ogummaa Hojii fi Hariiroo',
+          skPr: 'Hariiroo Uummataa',
+          skPm: 'Hoggansa Piroojektii',
+          skSmm: 'Hoggansa Miidiyaa Hawaasaa',
+          skContent: 'Qophii Qabiyyee',
+          skMedia: 'Adeemsa Qophii Miidiyaa',
+          skVideo: 'Gulaallii Viidiyoo fi Sagalee',
+          skTeach: 'Barsiisummaa Kutaa',
+          skDigital: 'Hubannoo Dijitaalaa',
+          skEdit: 'Gulaallii',
+          ssComm: 'Qunnamtii',
+          ssTeam: 'Hojii Garee',
+          ssProb: 'Rakkoo Furmaata Kennuu',
+          ssAdapt: 'Haala Waliin Deemuu',
+          ssCreate: 'Kalaqa',
+          ssDetail: 'Xiyyeeffannoo Bal\'aa',
+          cert1Title: 'Higher Diploma Program (HDP)',
+          cert1Org: 'Yuunivarsiitii Salaalee',
+          cert2Title: 'Master Class for Teaching Online (Open edX)',
+          cert2Org: 'Ministeera Barnootaa fi Arizona State University (USA)',
+          cert3Title: 'Bu\'uura Misooma Android (Android Developer Fundamentals)',
+          cert4Title: 'Bu\'uura Xiinxala Ragaa fi Ragaawwan 4 Dabalataa',
+          contactHeading: 'Quunnamtii',
+          contactSub: 'Na Quunnamaa',
+          contactDesc: 'Gorsa qunnamtii, walta\'iinsa barnootaa, qophii miidiyaa fi piroojektoota hariiroo uummataatiif qophiidha.',
+          btnCopy: 'Garagalchi',
+          formTitle: 'Ergaa Ergaa',
+          formNameLabel: 'Maqaa Keessan',
+          formNamePh: 'Maqaa guutuu',
+          formEmailLabel: 'Imeelii Keessan',
+          formEmailPh: 'maqaa@fakkeenya.com',
+          formSubjectLabel: 'Mataduree',
+          formSubjectPh: 'Walta\'iinsa, gaaffii ykn gorsa',
+          formMsgLabel: 'Ergaa',
+          formMsgPh: 'Ergaa keessan asitti barreessaa...',
+          formSubmit: 'Imeelii Ergi',
+          footerRights: 'Abdisa Dereje. Mirgi hundi seeraan eegamaadha.',
+          backToTop: 'Gara olitti deebi\'i ↑',
+          toastCv: 'Abdisa_Dereje_CV.pdf buufamaa jira...',
+          toastEmailCopied: 'Imeeliin garagalfameera: abdisadere@gmail.com',
+          toastMailOpen: 'Appilikeeshinii imeelii keessan banaa jira...',
+          errRequired: 'Maaloo maqaa, imeelii fi ergaa keessan guutaa.',
+          errEmail: 'Maaloo teessoo imeelii sirrii galchaa.',
+          okDraft: 'Ergaan imeelii keessan gara abdisadere@gmail.com ergamuuf qophaa\'eera.'
+        },
+        am: {
+          dir: 'ltr',
+          brandName: 'አብዲሳ ደረጄ',
+          brandTag: 'ኮሙኒኬሽን እና ሕዝብ ግንኙነት',
+          navAbout: 'ስለ እኔ',
+          navEducation: 'ትምህርት',
+          navExperience: 'የሥራ ልምድ',
+          navCommunity: 'ማህበረሰብ',
+          navSkills: 'ክህሎቶች',
+          navContact: 'ያግኙኝ',
+          navDownloadCv: 'ሲቪ ያውርዱ',
+          themeSystem: 'ሲስተም',
+          themeLight: 'ብርሃን',
+          themeDark: 'ጨለማ',
+          locationLabel: 'አዲስ አበባ፣ ኢትዮጵያ',
+          mastheadFields: 'ጋዜጠኝነት · ሕዝብ ግንኙነት · ስትራቴጂክ ኮሙኒኬሽን',
+          heroName: 'አብዲሳ ደረጄ',
+          heroSubtitle: 'የጋዜጠኝነት እና ኮሙኒኬሽን ባለሙያ · የዩኒቨርሲቲ መምህር · የሕዝብ ግንኙነት እና ስትራቴጂክ ኮሙኒኬሽን MA እጩ',
+          heroIntro: 'የዩኒቨርሲቲ ማስተማር፣ የብሮድካስት ዜና ክፍል ልምድ፣ የሚዲያ ምርት እና የስትራቴጂክ ሕዝብ ግንኙነት ምርምርን በማጣመር ተቋማት በግልጽነት፣ በታማኝነት እና በሕዝብ አመኔታ እንዲግባቡ የሚያግዝ የብዙ ቋንቋ ኮሙኒኬሽን ባለሙያ።',
+          btnDownloadCvPdf: 'ሲቪ ያውርዱ (PDF)',
+          btnContactMe: 'ያግኙኝ',
+          stat1Title: '3 ቋንቋዎች',
+          stat1Sub: 'አፋን ኦሮሞ፣ አማርኛ፣ እንግሊዝኛ',
+          stat2Title: 'ትምህርት እና ሚዲያ',
+          stat2Sub: 'ኢትዮ ቴሌኮም፣ ሰላሌ ዩኒቨርሲቲ እና OBN',
+          stat3Title: 'MA እጩ',
+          stat3Sub: 'አዲስ አበባ ዩኒቨርሲቲ',
+          studioBadge: 'የብሮድካስት እና ሚዲያ ስቱዲዮ',
+          fullName: 'አብዲሳ ደረጄ ገደፋ',
+          studioTag: 'ሕዝብ ግንኙነት እና ጋዜጠኝነት',
+          aboutHeading: 'ስለ እኔ',
+          profileRole: 'ሕዝብ ግንኙነት እና ስትራቴጂክ ኮሙኒኬሽን',
+          langOromo: 'አፋን ኦሮሞ',
+          langAmharic: 'አማርኛ',
+          langEnglish: 'እንግሊዝኛ',
+          levelNative: 'የአፍ መፍቻ',
+          levelFluent: 'አቀላጥፎ',
+          cvBoxTitle: 'ሲቪ (Curriculum Vitae)',
+          cvBoxDesc: 'ሙሉ የትምህርት እና የሥራ ልምድ መረጃ በPDF ቅርጸት።',
+          cvBoxBtn: 'ሲቪዬን ያውርዱ (PDF)',
+          bioP1: 'እኔ አብዲሳ ደረጄ ገደፋ፣ በአዲስ አበባ ኢትዮጵያ የሚኖር የብዙ ቋንቋ ጋዜጠኝነት እና ኮሙኒኬሽን ባለሙያ ነኝ። ከሰላሌ ዩኒቨርሲቲ በጋዜጠኝነት እና ኮሙኒኬሽን የመጀመሪያ ዲግሪ (BA) ያገኘሁ ሲሆን፣ በአሁኑ ጊዜ በአዲስ አበባ ዩኒቨርሲቲ በሕዝብ ግንኙነት እና ስትራቴጂክ ኮሙኒኬሽን የሁለተኛ ዲግሪ (MA) እጩ ነኝ።',
+          bioP2: 'የሙያ ጉዞዬ የዩኒቨርሲቲ ማስተማርን፣ የዜና ክፍል ጋዜጠኝነትን እና ስትራቴጂክ ተቋማዊ ኮሙኒኬሽንን ያገናኛል። በሰላሌ ዩኒቨርሲቲ ረዳት መምህር ሆኜ ሳገለግል፣ ንድፈ ሐሳብን ከተግባራዊ የሚዲያ ልምምድ ጋር በማቀናጀት የጋዜጠኝነት እና ኮሙኒኬሽን ኮርሶችን አስተምሬያለሁ። ከክፍል ውጭም በሥርዓተ ትምህርት ዝግጅት ተሳትፌያለሁ፣ የከፍተኛ ዲፕሎማ ፕሮግራም (HDP) አጠናቅቄያለሁ፣ እንዲሁም የትምህርት ክፍል ምርምር፣ ሴሚናሮች እና ዲጂታል የመማሪያ ይዘቶችን አዘጋጅቻለሁ።',
+          bioP3: 'በኦሮሚያ ብሮድካስቲንግ ኔትወርክ (OBN) በጋዜጠኝነት ልምምድ ወቅት የብሮድካስት እና የሕትመት ዜና ክፍል ተግባራዊ ልምድ አግኝቻለሁ። ቃለ መጠይቆችን በማካሄድ፣ ዜናዎችን በመጻፍና በማረም እንዲሁም ለኦንላይን እና ለሕትመት የሚሆኑ የመልቲሚዲያ ይዘቶችን አዘጋጅቻለሁ። አፋን ኦሮሞ፣ አማርኛ እና እንግሊዝኛን አቀላጥፌ መጠቀሜ ለተለያዩ ተደራሲያን ግልጽና ተገቢ መልዕክቶችን ለማዘጋጀት ያስችለኛል።',
+          bioP4: 'በማስተማር፣ በሚዲያ ሥራ እና በድህረ ምረቃ ጥናቴ ሁሉ ለሥነ ምግባራዊ ጋዜጠኝነት፣ ውጤታማ የሕዝብ ግንኙነት ልምምድ፣ ዲጂታል ክህሎት እና በተቋማትና በማህበረሰቡ መካከል ዘላቂ አመኔታ የሚገነቡ የኮሙኒኬሽን ስትራቴጂዎችን ለማሳደግ እሰራለሁ።',
+          researchHeading: 'የወደፊት የምርምር ፍላጎቶች',
+          researchGateLink: 'የResearchGate መገለጫ',
+          researchIntro: 'የምርምር ፍላጎቴ ስትራቴጂክ ሕዝብ ግንኙነት እና ዲጂታል ኮሙኒኬሽን እንዴት ተቋማዊ ታማኝነትን፣ የሕዝብ ተሳትፎን እና የማህበረሰብ አመኔታን እንደሚያጠናክሩ ላይ ያተኩራል። በተለይም ዘመናዊ የኮሙኒኬሽን ፈተናዎችን ለመመርመር የጥራት እና የመጠን የምርምር ዘዴዎችን፣ የምርምር ንድፍን፣ ቃለ መጠይቅን፣ የመረጃ አሰባሰብና ትንተናን እንዲሁም የአካዳሚክ ጽሑፍን መተግበር ያስደስተኛል።',
+          res1Title: 'ስትራቴጂክ ሕዝብ ግንኙነት እና ተቋማዊ ኮሙኒኬሽን',
+          res1Desc: 'የሕዝብ ተቋማት ስትራቴጂክ ኮሙኒኬሽንን እና መልካም ስምን እንዴት እንደሚያቅዱ፣ እንደሚመሩ እና እንደሚለኩ መገምገም።',
+          res2Title: 'ዲጂታል እና ማህበራዊ ሚዲያ ኮሙኒኬሽን',
+          res2Desc: 'ዲጂታል መድረኮችን፣ የመልቲሚዲያ ታሪክ አተራረክን እና የኦንላይን ሕዝባዊ ውይይትን ማጥናት።',
+          res3Title: 'የተደራሲያን እና ባለድርሻ አካላት ተሳትፎ',
+          res3Desc: 'የሁለትዮሽ ውይይትን እና ኮሙኒኬሽን በድርጅቶችና በማህበረሰቡ መካከል አመኔታን እንዴት እንደሚገነባ መመርመር።',
+          res4Title: 'የኮሙኒኬሽን ምርምር ዘዴ',
+          res4Desc: 'የጥራት እና የመጠን ምርምር ንድፍ፣ ቃለ መጠይቅ፣ የመረጃ ትንተና እና የምርምር ሕትመት።',
+          eduHeading: 'ትምህርት',
+          edu1Badge: 'ድህረ ምረቃ',
+          edu1Title: 'የሕዝብ ግንኙነት እና ስትራቴጂክ ኮሙኒኬሽን MA እጩ',
+          edu1Inst: 'አዲስ አበባ ዩኒቨርሲቲ',
+          edu2Title: 'በጋዜጠኝነት እና ኮሙኒኬሽን የመጀመሪያ ዲግሪ (BA)',
+          edu2Inst: 'ሰላሌ ዩኒቨርሲቲ',
+          expHeading: 'የሥራ ልምድ',
+          exp0Role: 'የይዘት ፈጠራ ተንታኝ (Content Creative Analyst)',
+          exp0Org: 'ኢትዮ ቴሌኮም',
+          exp0Date: 'የካቲት 2026 – ሚያዝያ 2026',
+          exp0B1: 'ስትራቴጂክ የኮሙኒኬሽን ተነሳሽነቶችን ለመደገፍ የተደራሲያን ተሳትፎን፣ የመልዕክት አፈጻጸምን እና የይዘት አዝማሚያዎችን ተንትኛለሁ።',
+          exp0B2: 'ከብራንድ ደረጃዎች እና ከተደራሲያን ፍላጎት ጋር የተጣጣሙ የጽሑፍ እና የመልቲሚዲያ ይዘት ሐሳቦችን አዘጋጅቻለሁ።',
+          exp0B3: 'የዘመቻ ይዘቶችን ግልጽነት እና ተጽዕኖ ለማሳደግ ከኮሙኒኬሽን ቡድኖች ጋር በመተባበር ገምግሜ እና አሻሽያለሁ።',
+          exp1Role: 'ረዳት መምህር (Assistant Lecturer)',
+          exp1Org: 'ሰላሌ ዩኒቨርሲቲ',
+          exp1Date: 'ሐምሌ 2024 – ሐምሌ 2025',
+          exp1B1: 'ንድፈ ሐሳብን ከተግባራዊ የሚዲያ ልምምድ ጋር በማቀናጀት የመጀመሪያ ዲግሪ የጋዜጠኝነት እና ኮሙኒኬሽን ኮርሶችን አስተምሬያለሁ።',
+          exp1B2: 'የማስተማር ጥራትን ለማሻሻል በሥርዓተ ትምህርት ዝግጅት እና በከፍተኛ ዲፕሎማ ፕሮግራም (HDP) ስልጠናዎች ተሳትፌያለሁ።',
+          exp1B3: 'የትምህርት ክፍል ምርምሮችን፣ የሴሚናር ዝግጅቶችን እና የዩኒቨርሲቲ የማህበረሰብ አገልግሎቶችን ደግፌያለሁ።',
+          exp1B4: 'የተማሪዎችን ተሳትፎ ለማሳደግ በዲጂታል እና መልቲሚዲያ መድረኮች የትምህርት ይዘቶችን አዘጋጅቻለሁ።',
+          exp2Role: 'የጋዜጠኝነት ልምምድ (Journalism Intern)',
+          exp2Org: 'ኦሮሚያ ብሮድካስቲንግ ኔትወርክ (OBN)',
+          exp2Date: 'ሐምሌ 2023 – መስከረም 2023',
+          exp2B1: 'ቃለ መጠይቆችን አካሂጃለሁ፣ ዜናዎችን ጽፌ እና አርሜያለሁ፣ እንዲሁም ለኦንላይን እና ሕትመት የመልቲሚዲያ ይዘቶችን አዘጋጅቻለሁ።',
+          exp2B2: 'በዕለታዊ የዜና ክፍል ሥራዎች በመሳተፍ በብሮድካስት ደረጃዎች እና የአርትዖት ሂደቶች ቀጥተኛ ልምድ አግኝቻለሁ።',
+          exp2B3: 'በፈጣን የሚዲያ አካባቢ ውስጥ የጋዜጠኝነት ሥነ ምግባርን፣ የጊዜ ገደብ አጠባበቅን እና የቡድን ሥራን ተለማምጃለሁ።',
+          commHeading: 'የማህበረሰብ እና የበጎ ፈቃድ አገልግሎት',
+          comm1Title: 'የዩኒቨርሲቲ ማህበረሰብ አገልግሎት እና ሴሚናር አስተባባሪነት',
+          comm1Org: 'የሰላሌ ዩኒቨርሲቲ ማህበረሰብ ተሳትፎ',
+          comm1Desc: 'የአካዳሚክ ኮሙኒኬሽን እውቀትን ከተማሪዎች እና ከአካባቢው ማህበረሰብ ጋር የሚያገናኙ የትምህርት ክፍል ሴሚናሮችን እና የማህበረሰብ አገልግሎቶችን አስተባብሬያለሁ።',
+          comm2Title: 'ዲጂታል ስፖርት ሚዲያ እና ይዘት ፈጠራ',
+          comm2Org: 'ABDI SPORT የማህበረሰብ መድረክ',
+          comm2Desc: 'በኦንላይን የሚገኙ የስፖርት ወዳጆችን ለማሳወቅ እና ለማገናኘት የዲጂታል ስፖርት ቪዲዮ ይዘቶችን እና ትንታኔዎችን ያዘጋጃል እንዲሁም ያስተዳድራል።',
+          skillsHeading: 'ክህሎቶች እና የምስክር ወረቀቶች',
+          tabCapabilities: 'ዋና ክህሎቶች',
+          tabCertifications: 'የምስክር ወረቀቶች',
+          tabLanguages: 'ቋንቋዎች',
+          techSkillsTitle: 'ቴክኒካል እና የሚዲያ ክህሎቶች',
+          softSkillsTitle: 'ሙያዊ እና የግንኙነት ክህሎቶች',
+          skPr: 'ሕዝብ ግንኙነት',
+          skPm: 'የፕሮጀክት አስተዳደር',
+          skSmm: 'የማህበራዊ ሚዲያ አስተዳደር',
+          skContent: 'የይዘት ፈጠራ',
+          skMedia: 'የሚዲያ ምርት ሂደት',
+          skVideo: 'የቪዲዮ እና ድምጽ አርትዖት',
+          skTeach: 'የክፍል ማስተማር',
+          skDigital: 'ዲጂታል ክህሎት',
+          skEdit: 'አርትዖት',
+          ssComm: 'ኮሙኒኬሽን',
+          ssTeam: 'የቡድን ሥራ',
+          ssProb: 'ችግር ፈቺነት',
+          ssAdapt: 'ተለዋዋጭነት',
+          ssCreate: 'ፈጠራ',
+          ssDetail: 'ለዝርዝር ትኩረት',
+          cert1Title: 'የከፍተኛ ዲፕሎማ ፕሮግራም (HDP)',
+          cert1Org: 'ሰላሌ ዩኒቨርሲቲ',
+          cert2Title: 'የኦንላይን ማስተማር ማስተር ክላስ (Open edX)',
+          cert2Org: 'ትምህርት ሚኒስቴር እና አሪዞና ስቴት ዩኒቨርሲቲ (USA)',
+          cert3Title: 'የአንድሮይድ ልማት መሠረታዊ (Android Developer Fundamentals)',
+          cert4Title: 'የዳታ ትንተና መሠረታዊ እና 4 ተጨማሪ የምስክር ወረቀቶች',
+          contactHeading: 'ያግኙኝ',
+          contactSub: 'ይገናኙ',
+          contactDesc: 'ለኮሙኒኬሽን ማማከር፣ ለአካዳሚክ ትብብር፣ ለሚዲያ ምርት እና ለሕዝብ ግንኙነት ፕሮጀክቶች ዝግጁ ነኝ።',
+          btnCopy: 'ቅዳ',
+          formTitle: 'መልዕክት ይላኩ',
+          formNameLabel: 'ስምዎ',
+          formNamePh: 'ሙሉ ስም',
+          formEmailLabel: 'ኢሜይልዎ',
+          formEmailPh: 'name@example.com',
+          formSubjectLabel: 'ርዕስ',
+          formSubjectPh: 'ትብብር፣ ጥያቄ ወይም ማማከር',
+          formMsgLabel: 'መልዕክት',
+          formMsgPh: 'መልዕክትዎን እዚህ ይጻፉ...',
+          formSubmit: 'ኢሜይል ላክ',
+          footerRights: 'አብዲሳ ደረጄ። መብቱ በሕግ የተጠበቀ ነው።',
+          backToTop: 'ወደ ላይ ተመለስ ↑',
+          toastCv: 'Abdisa_Dereje_CV.pdf በመውረድ ላይ ነው...',
+          toastEmailCopied: 'ኢሜይል ተቀድቷል: abdisadere@gmail.com',
+          toastMailOpen: 'የኢሜይል መተግበሪያዎን በመክፈት ላይ...',
+          errRequired: 'እባክዎ ስምዎን፣ ኢሜይልዎን እና መልዕክትዎን ያስገቡ።',
+          errEmail: 'እባክዎ ትክክለኛ የኢሜይል አድራሻ ያስገቡ።',
+          okDraft: 'መልዕክትዎ ወደ abdisadere@gmail.com ለመላክ ዝግጁ ነው።'
+        },
+        ar: {
+          dir: 'rtl',
+          brandName: 'أبديسا ديريجي',
+          brandTag: 'الاتصال والعلاقات العامة',
+          navAbout: 'نبذة عني',
+          navEducation: 'التعليم',
+          navExperience: 'الخبرة',
+          navCommunity: 'المجتمع',
+          navSkills: 'المهارات',
+          navContact: 'التواصل',
+          navDownloadCv: 'تحميل السيرة الذاتية',
+          themeSystem: 'النظام',
+          themeLight: 'فاتح',
+          themeDark: 'داكن',
+          locationLabel: 'أديس أبابا، إثيوبيا',
+          mastheadFields: 'الصحافة · العلاقات العامة · الاتصال الاستراتيجي',
+          heroName: 'أبديسا ديريجي',
+          heroSubtitle: 'أخصائي صحافة واتصال · محاضر جامعي · مرشح ماجستير في العلاقات العامة والاتصال الاستراتيجي',
+          heroIntro: 'متخصص اتصال متعدد اللغات يجمع بين التدريس الجامعي وخبرة غرف الأخبار الإذاعية والإنتاج الإعلامي وأبحاث العلاقات العامة الاستراتيجية لمساعدة المؤسسات على التواصل بوضوح ونزاهة وثقة مجتمعية.',
+          btnDownloadCvPdf: 'تحميل السيرة الذاتية (PDF)',
+          btnContactMe: 'تواصل معي',
+          stat1Title: '3 لغات',
+          stat1Sub: 'الأورومو، الأمهرية، الإنجليزية',
+          stat2Title: 'أكاديميا وإعلام',
+          stat2Sub: 'إثيو تليكوم، جامعة سلالي وOBN',
+          stat3Title: 'مرشح ماجستير',
+          stat3Sub: 'جامعة أديس أبابا',
+          studioBadge: 'استوديو البث والإعلام',
+          fullName: 'أبديسا ديريجي جيدييفا',
+          studioTag: 'العلاقات العامة والصحافة',
+          aboutHeading: 'نبذة عني',
+          profileRole: 'العلاقات العامة والاتصال الاستراتيجي',
+          langOromo: 'لغة الأورومو',
+          langAmharic: 'الأمهرية',
+          langEnglish: 'الإنجليزية',
+          levelNative: 'لغة أم',
+          levelFluent: 'بطلاقة',
+          cvBoxTitle: 'السيرة الذاتية',
+          cvBoxDesc: 'السيرة الأكاديمية والمهنية الكاملة بصيغة PDF.',
+          cvBoxBtn: 'تحميل سيرتي الذاتية (PDF)',
+          bioP1: 'أنا أبديسا ديريجي جيدييفا، أخصائي صحافة واتصال متعدد اللغات مقيم في أديس أبابا، إثيوبيا. أحمل درجة البكالوريوس في الصحافة والاتصال من جامعة سلالي، وأنا حالياً مرشح لدرجة الماجستير في العلاقات العامة والاتصال الاستراتيجي في جامعة أديس أبابا.',
+          bioP2: 'تجمع مسيرتي المهنية بين التدريس الأكاديمي والصحافة الإخبارية والاتصال المؤسسي الاستراتيجي. بصفتي محاضراً مساعداً في جامعة سلالي، قمت بتدريس مقررات البكالوريوس في الصحافة والاتصال مع ربط النظرية بالتطبيق الإعلامي العملي. وخارج القاعة الدراسية، شاركت في تطوير المناهج، وأتممت برنامج الدبلوم العالي (HDP)، ودعمت أبحاث القسم وتنظيم الندوات، وأنشأت محتوى تعليمياً رقمياً متعدد الوسائط لتعزيز تفاعل الطلبة.',
+          bioP3: 'كما أمتلك خبرة عملية في غرف الأخبار الإذاعية والمطبوعة من خلال تدريبي الصحفي في شبكة أوروميا للبث (OBN)، حيث أجريت مقابلات، وكتبت وحررت تقارير إخبارية، وأنتجت محتوى متعدد الوسائط للمنصات الرقمية والمطبوعة ضمن مواعيد تحريرية دقيقة. كما يتيح لي إتقاني للغات الأورومو والأمهرية والإنجليزية صياغة رسائل دقيقة وملائمة ثقافياً لجمهور متنوع.',
+          bioP4: 'من خلال التدريس والعمل الإعلامي والبحث الأكاديمي، ألتزم بالصحافة الأخلاقية، وممارسة العلاقات العامة الفعالة، ومحو الأمية الرقمية، واستراتيجيات الاتصال التي تبني ثقة مستدامة بين المؤسسات والمجتمعات التي تخدمها.',
+          researchHeading: 'الاهتمامات البحثية المستقبلية',
+          researchGateLink: 'ملف ResearchGate',
+          researchIntro: 'يركز اهتمامي البحثي على كيفية تعزيز العلاقات العامة الاستراتيجية والاتصال الرقمي للمصداقية المؤسسية والمشاركة العامة والثقة المجتمعية. وأهتم بشكل خاص بتطبيق مناهج البحث النوعي والكمي في الاتصال، بما في ذلك تصميم البحث والمقابلات وجمع البيانات وتحليلها والكتابة الأكاديمية، لدراسة تحديات الاتصال المعاصرة.',
+          res1Title: 'العلاقات العامة الاستراتيجية والاتصال المؤسسي',
+          res1Desc: 'تقييم كيفية تخطيط المؤسسات العامة وإدارتها وقياسها للاتصال الاستراتيجي والسمعة المؤسسية.',
+          res2Title: 'الاتصال الرقمي ووسائل التواصل الاجتماعي',
+          res2Desc: 'دراسة المنصات الرقمية والسرد متعدد الوسائط والنقاش العام عبر الإنترنت.',
+          res3Title: 'إشراك الجمهور وأصحاب المصلحة',
+          res3Desc: 'بحث الحوار المتبادل وكيفية بناء الاتصال للثقة بين المؤسسات والمجتمعات.',
+          res4Title: 'منهجية أبحاث الاتصال',
+          res4Desc: 'تصميم الأبحاث النوعية والكمية، والمقابلات، وتحليل البيانات، والنشر الأكاديمي.',
+          eduHeading: 'التعليم',
+          edu1Badge: 'دراسات عليا',
+          edu1Title: 'مرشح ماجستير في العلاقات العامة والاتصال الاستراتيجي',
+          edu1Inst: 'جامعة أديس أبابا',
+          edu2Title: 'بكالوريوس الآداب في الصحافة والاتصال',
+          edu2Inst: 'جامعة سلالي',
+          expHeading: 'الخبرة المهنية',
+          exp0Role: 'محلل محتوى إبداعي',
+          exp0Org: 'إثيو تليكوم (Ethio telecom)',
+          exp0Date: 'فبراير 2026 – أبريل 2026',
+          exp0B1: 'تحليل تفاعل الجمهور وأداء الرسائل واتجاهات المحتوى لدعم مبادرات الاتصال الاستراتيجي.',
+          exp0B2: 'تطوير أفكار محتوى مكتوب ومتعدد الوسائط متوافقة مع معايير العلامة التجارية وتوقعات الجمهور.',
+          exp0B3: 'التعاون مع فرق الاتصال لمراجعة وتحسين مواد الحملات من حيث الوضوح والأثر.',
+          exp1Role: 'محاضر مساعد',
+          exp1Org: 'جامعة سلالي',
+          exp1Date: 'يوليو 2024 – يوليو 2025',
+          exp1B1: 'تدريس مقررات البكالوريوس في الصحافة والاتصال مع دمج الجانب النظري بالتطبيق الإعلامي العملي.',
+          exp1B2: 'المشاركة في تطوير المناهج وبرامج التدريب المؤسسي، بما في ذلك برنامج الدبلوم العالي (HDP)، للارتقاء بجودة التدريس.',
+          exp1B3: 'دعم المبادرات البحثية للقسم وتنظيم الندوات وأنشطة التواصل الجامعي.',
+          exp1B4: 'إنشاء وإدارة محتوى تعليمي رقمي باستخدام منصات الوسائط المتعددة لتعزيز تفاعل الطلبة.',
+          exp2Role: 'متدرب صحافة',
+          exp2Org: 'شبكة أوروميا للبث (OBN)',
+          exp2Date: 'يوليو 2023 – سبتمبر 2023',
+          exp2B1: 'إجراء المقابلات وكتابة وتحرير المقالات الإخبارية وإنتاج محتوى متعدد الوسائط للنشر الرقمي والمطبوع.',
+          exp2B2: 'المشاركة في العمليات اليومية لغرفة الأخبار واكتساب خبرة مباشرة في معايير البث وسير العمل التحريري.',
+          exp2B3: 'ممارسة أخلاقيات الصحافة وإدارة المواعيد النهائية الصارمة والعمل الجماعي في بيئة إعلامية سريعة.',
+          commHeading: 'العمل المجتمعي والتطوعي',
+          comm1Title: 'التواصل الجامعي وتنسيق الندوات',
+          comm1Org: 'المشاركة المجتمعية في جامعة سلالي',
+          comm1Desc: 'تنسيق الندوات الأكاديمية ومبادرات التواصل الجامعي التي ربطت المعرفة الاتصالية الأكاديمية بالطلبة والمجتمع المحلي.',
+          comm2Title: 'الإعلام الرياضي الرقمي والسرد القصصي',
+          comm2Org: 'منصة ABDI SPORT المجتمعية',
+          comm2Desc: 'إنتاج وإدارة محتوى الفيديو الرياضي الرقمي والتعليق الرياضي لإثراء وإشراك المهتمين بالرياضة عبر المنصات الرقمية.',
+          skillsHeading: 'المهارات والشهادات',
+          tabCapabilities: 'القدرات الأساسية',
+          tabCertifications: 'الشهادات',
+          tabLanguages: 'اللغات',
+          techSkillsTitle: 'المهارات التقنية والإعلامية',
+          softSkillsTitle: 'المهارات المهنية والشخصية',
+          skPr: 'العلاقات العامة',
+          skPm: 'إدارة المشاريع',
+          skSmm: 'إدارة وسائل التواصل الاجتماعي',
+          skContent: 'صناعة المحتوى',
+          skMedia: 'عمليات الإنتاج الإعلامي',
+          skVideo: 'مونتاج الفيديو والصوت',
+          skTeach: 'التدريس الصفي',
+          skDigital: 'المهارات الرقمية',
+          skEdit: 'التحرير',
+          ssComm: 'التواصل',
+          ssTeam: 'العمل الجماعي',
+          ssProb: 'حل المشكلات',
+          ssAdapt: 'المرونة والتكيف',
+          ssCreate: 'الإبداع',
+          ssDetail: 'الاهتمام بالتفاصيل',
+          cert1Title: 'برنامج الدبلوم العالي (HDP)',
+          cert1Org: 'جامعة سلالي',
+          cert2Title: 'دورة احتراف التدريس عبر الإنترنت (Open edX)',
+          cert2Org: 'وزارة التعليم وجامعة ولاية أريزونا (الولايات المتحدة)',
+          cert3Title: 'أساسيات تطوير أندرويد (Android Developer Fundamentals)',
+          cert4Title: 'أساسيات تحليل البيانات و4 شهادات إضافية',
+          contactHeading: 'التواصل',
+          contactSub: 'تواصل معي',
+          contactDesc: 'متاح لاستشارات الاتصال والتعاون الأكاديمي والإنتاج الإعلامي ومشاريع العلاقات العامة.',
+          btnCopy: 'نسخ',
+          formTitle: 'أرسل رسالة',
+          formNameLabel: 'الاسم',
+          formNamePh: 'الاسم الكامل',
+          formEmailLabel: 'البريد الإلكتروني',
+          formEmailPh: 'name@example.com',
+          formSubjectLabel: 'الموضوع',
+          formSubjectPh: 'تعاون أو استفسار أو استشارة',
+          formMsgLabel: 'الرسالة',
+          formMsgPh: 'اكتب رسالتك هنا...',
+          formSubmit: 'إرسال البريد الإلكتروني',
+          footerRights: 'أبديسا ديريجي. جميع الحقوق محفوظة.',
+          backToTop: 'العودة للأعلى ↑',
+          toastCv: 'جارٍ تحميل Abdisa_Dereje_CV.pdf...',
+          toastEmailCopied: 'تم نسخ البريد الإلكتروني: abdisadere@gmail.com',
+          toastMailOpen: 'جارٍ فتح تطبيق البريد الإلكتروني...',
+          errRequired: 'يرجى إدخال الاسم والبريد الإلكتروني والرسالة.',
+          errEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+          okDraft: 'مسودة بريدك الإلكتروني جاهزة للإرسال إلى abdisadere@gmail.com.'
+        }
+      };
+
+      let currentLang = 'en';
+      let currentTheme = 'system';
+
+      function safeStorageGet(key) {
+        try { return localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeStorageSet(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      // Theme logic (Light / Dark / System)
+      const themeSelect = document.getElementById('themeSelect');
+      const systemDarkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function applyTheme(mode) {
+        currentTheme = mode;
+        const useDark = mode === 'dark' || (mode === 'system' && systemDarkQuery && systemDarkQuery.matches);
+        document.documentElement.classList.toggle('dark', Boolean(useDark));
+        if (themeSelect && themeSelect.value !== mode) {
+          themeSelect.value = mode;
+        }
+        safeStorageSet('ad_theme', mode);
+      }
+
+      if (systemDarkQuery) {
+        const onSystemChange = () => {
+          if (currentTheme === 'system') applyTheme('system');
+        };
+        if (systemDarkQuery.addEventListener) {
+          systemDarkQuery.addEventListener('change', onSystemChange);
+        } else if (systemDarkQuery.addListener) {
+          systemDarkQuery.addListener(onSystemChange);
+        }
+      }
+
+      if (themeSelect) {
+        themeSelect.addEventListener('change', (e) => {
+          applyTheme(e.target.value);
+        });
+      }
+
+      // Language logic (EN / OM / AM / AR with RTL)
+      const langSelect = document.getElementById('langSelect');
+
+      function applyLanguage(lang) {
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+        currentLang = TRANSLATIONS[lang] ? lang : 'en';
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = dict.dir;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (key && Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        if (langSelect && langSelect.value !== currentLang) {
+          langSelect.value = currentLang;
+        }
+        safeStorageSet('ad_lang', currentLang);
+      }
+
+      if (langSelect) {
+        langSelect.addEventListener('change', (e) => {
+          applyLanguage(e.target.value);
+        });
+      }
+
+      // Initialize saved preferences
+      const savedTheme = safeStorageGet('ad_theme');
+      applyTheme(['light', 'dark', 'system'].includes(savedTheme) ? savedTheme : 'system');
+
+      const savedLang = safeStorageGet('ad_lang');
+      applyLanguage(TRANSLATIONS[savedLang] ? savedLang : 'en');
 
       // Year
       const yearEl = document.getElementById('currentYear');
@@ -995,6 +1585,7 @@
             const active = t === btn;
             t.classList.toggle('tab-btn-active', active);
             t.classList.toggle('text-slate-600', !active);
+            t.classList.toggle('dark:text-slate-300', !active);
             t.setAttribute('aria-selected', String(active));
           });
           Object.keys(skillPanels).forEach((key) => {
@@ -1009,6 +1600,7 @@
 
       // Download CV (PDF)
       function downloadCV() {
+        const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
         try {
           if (CV_PDF_BASE64 && CV_PDF_BASE64 !== "__CV_PDF_BASE64__") {
             const byteChars = atob(CV_PDF_BASE64);
@@ -1033,7 +1625,7 @@
             a.click();
             document.body.removeChild(a);
           }
-          showToast('Downloading Abdisa_Dereje_CV.pdf...');
+          showToast(dict.toastCv);
         } catch (err) {
           showToast('Unable to start download automatically.');
         }
@@ -1069,8 +1661,9 @@
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       if (copyEmailBtn) {
         copyEmailBtn.addEventListener('click', () => {
+          const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
           copyText('abdisadere@gmail.com').then(() => {
-            showToast('Email copied: abdisadere@gmail.com');
+            showToast(dict.toastEmailCopied);
           });
         });
       }
@@ -1082,6 +1675,7 @@
       if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
           e.preventDefault();
+          const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.en;
           const name = (document.getElementById('senderName')?.value || '').trim();
           const email = (document.getElementById('senderEmail')?.value || '').trim();
           const subjectInput = (document.getElementById('senderSubject')?.value || '').trim();
@@ -1089,8 +1683,8 @@
 
           if (!name || !email || !message) {
             if (formFeedback) {
-              formFeedback.textContent = 'Please complete your name, email address, and message.';
-              formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+              formFeedback.textContent = dict.errRequired;
+              formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800';
             }
             return;
           }
@@ -1098,8 +1692,8 @@
           const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
           if (!emailValid) {
             if (formFeedback) {
-              formFeedback.textContent = 'Please enter a valid email address.';
-              formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-red-50 text-red-700 border border-red-200';
+              formFeedback.textContent = dict.errEmail;
+              formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800';
             }
             return;
           }
@@ -1109,11 +1703,11 @@
           const mailtoUrl = 'mailto:abdisadere@gmail.com?subject=' + subject + '&body=' + body;
 
           if (formFeedback) {
-            formFeedback.textContent = 'Your email draft is ready to send to abdisadere@gmail.com.';
-            formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
+            formFeedback.textContent = dict.okDraft;
+            formFeedback.className = 'rounded-xl p-3.5 text-sm font-medium bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
           }
 
-          showToast('Opening your email application...');
+          showToast(dict.toastMailOpen);
           window.location.href = mailtoUrl;
         });
       }
